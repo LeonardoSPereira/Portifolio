@@ -1,0 +1,95 @@
+import '../globals.css'
+
+import type { Metadata } from 'next'
+import { DM_Sans, Space_Grotesk, Space_Mono } from 'next/font/google'
+
+import {
+  DEFAULT_LOCALE,
+  isValidLocale,
+  LOCALE_HTML_LANG,
+  LOCALE_OG_LOCALE,
+  LOCALES,
+} from '@/i18n/config'
+import { getDictionary } from '@/i18n/get-dictionary'
+import { cn } from '@/lib/utils'
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-space-grotesk',
+})
+
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-dm-sans',
+})
+
+const spaceMono = Space_Mono({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  display: 'swap',
+  variable: '--font-space-mono',
+})
+
+export async function generateStaticParams() {
+  return LOCALES.map((lang) => ({ lang }))
+}
+
+export async function generateMetadata({
+  params,
+}: LayoutProps<'/[lang]'>): Promise<Metadata> {
+  const { lang } = await params
+
+  const resolvedLang = isValidLocale(lang) ? lang : DEFAULT_LOCALE
+
+  const dict = await getDictionary(resolvedLang)
+
+  const alternateLocales = LOCALES.filter(
+    (locale) => locale !== resolvedLang,
+  ).map((locale) => LOCALE_OG_LOCALE[locale])
+
+  return {
+    title: dict.metadata.title,
+    description: dict.metadata.description,
+    alternates: {
+      canonical: `/${resolvedLang}`,
+      languages: {
+        'en-US': '/en-us',
+        'pt-BR': '/pt-br',
+        'x-default': `/${DEFAULT_LOCALE}`,
+      },
+    },
+    openGraph: {
+      title: dict.metadata.title,
+      description: dict.metadata.description,
+      locale: LOCALE_OG_LOCALE[resolvedLang],
+      alternateLocale: alternateLocales,
+      type: 'website',
+    },
+  }
+}
+
+export default async function RootLayout({
+  children,
+  params,
+}: LayoutProps<'/[lang]'>) {
+  const { lang } = await params
+  const resolvedLang = isValidLocale(lang) ? lang : DEFAULT_LOCALE
+
+  return (
+    <html
+      lang={LOCALE_HTML_LANG[resolvedLang]}
+      className={cn(
+        spaceGrotesk.variable,
+        dmSans.variable,
+        spaceMono.variable,
+        'h-full antialiased',
+      )}
+    >
+      <body className="flex min-h-full flex-col bg-canvas font-sans text-primary">
+        {children}
+      </body>
+    </html>
+  )
+}

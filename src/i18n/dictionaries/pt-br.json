@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "title": "Leonardo Pereira — Portfólio",
+    "description": "Engenheiro de software transformando ideias complexas em interfaces intuitivas."
+  },
+  "home": {
+    "eyebrow": "00 // VERIFICAÇÃO DE I18N",
+    "headline": "Ideias complexas. Interfaces intuitivas.",
+    "description": "Internacionalização ativa em Português (pt-BR)."
+  },
+  "languageSwitcher": {
+    "label": "Alterar idioma",
+    "en-us": "EN",
+    "pt-br": "PT",
+    "en-us-name": "English (United States)",
+    "pt-br-name": "Português (Brasil)"
+  }
+}

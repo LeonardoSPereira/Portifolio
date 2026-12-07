@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "title": "Leonardo Pereira — Portfolio",
+    "description": "Software engineer crafting complex ideas into intuitive interfaces."
+  },
+  "home": {
+    "eyebrow": "00 // I18N VERIFICATION",
+    "headline": "Complex ideas. Intuitive interfaces.",
+    "description": "Internationalization is active in English (en-US)."
+  },
+  "languageSwitcher": {
+    "label": "Change language",
+    "en-us": "EN",
+    "pt-br": "PT",
+    "en-us-name": "English (United States)",
+    "pt-br-name": "Português (Brasil)"
+  }
+}
