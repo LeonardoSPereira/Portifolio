@@ -7,11 +7,13 @@ export const env = createEnv({
     NEXT_PUBLIC_GITHUB_URL: z.url().optional(),
     NEXT_PUBLIC_LINKEDIN_URL: z.url().optional(),
     NEXT_PUBLIC_CONTACT_EMAIL: z.email(),
+    NEXT_PUBLIC_SITE_URL: z.url().optional(),
   },
   experimental__runtimeEnv: {
     NEXT_PUBLIC_GITHUB_URL: process.env.NEXT_PUBLIC_GITHUB_URL,
     NEXT_PUBLIC_LINKEDIN_URL: process.env.NEXT_PUBLIC_LINKEDIN_URL,
     NEXT_PUBLIC_CONTACT_EMAIL: process.env.NEXT_PUBLIC_CONTACT_EMAIL,
+    NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
   },
   emptyStringAsUndefined: true,
 })
