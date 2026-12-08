@@ -1,14 +1,19 @@
 import { expect, test } from '@playwright/test'
 
 test.describe('Responsive Header & Navigation', () => {
-  test('@smoke renders desktop navigation pill and tracks active section on click', async ({
+  test('@smoke reveals desktop navigation pill after scrolling past threshold and tracks active section on click', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/en-us')
 
     const header = page.getByRole('banner')
-    await expect(header).toBeVisible()
+    await expect(header).toHaveAttribute('data-revealed', 'false')
+
+    await page.evaluate(() =>
+      window.scrollTo({ top: 200, behavior: 'instant' }),
+    )
+    await expect(header).toHaveAttribute('data-revealed', 'true')
 
     const nav = page.getByRole('navigation', { name: 'Primary navigation' })
     await expect(nav).toBeVisible()
@@ -19,11 +24,19 @@ test.describe('Responsive Header & Navigation', () => {
     await expect(contactLink).toHaveAttribute('aria-current', 'location')
   })
 
-  test('renders mobile drawer with numbered links, mailto CTA, and closes on Escape', async ({
+  test('reveals header on mobile scroll, opens drawer with numbered links and mailto CTA, and closes on Escape', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 375, height: 812 })
     await page.goto('/en-us')
+
+    const header = page.getByRole('banner')
+    await expect(header).toHaveAttribute('data-revealed', 'false')
+
+    await page.evaluate(() =>
+      window.scrollTo({ top: 200, behavior: 'instant' }),
+    )
+    await expect(header).toHaveAttribute('data-revealed', 'true')
 
     await page.getByRole('button', { name: 'Open navigation menu' }).click()
 

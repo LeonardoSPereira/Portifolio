@@ -38,6 +38,13 @@
       }
     }
   },
+  "hero": {
+    "statusBadge": "AVAILABLE FOR SELECT PROJECTS",
+    "headline": ["Complex ideas.", "Intuitive", "interfaces."],
+    "subtitle": "React, Next.js, React Native, and Expo — with a sharp eye for the moment where product thinking meets a well-made screen.",
+    "cta": "Explore selected work",
+    "srTechStackLabel": "Core technologies"
+  },
   "home": {
     "eyebrow": "00 // I18N VERIFICATION",
     "headline": "Complex ideas. Intuitive interfaces.",

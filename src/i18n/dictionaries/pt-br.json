@@ -38,6 +38,13 @@
       }
     }
   },
+  "hero": {
+    "statusBadge": "DISPONÍVEL PARA PROJETOS SELECIONADOS",
+    "headline": ["Ideias complexas.", "Interfaces", "intuitivas."],
+    "subtitle": "React, Next.js, React Native e Expo — com olhar apurado para o momento em que visão de produto encontra uma interface bem construída.",
+    "cta": "Explorar projetos selecionados",
+    "srTechStackLabel": "Tecnologias principais"
+  },
   "home": {
     "eyebrow": "00 // VERIFICAÇÃO DE I18N",
     "headline": "Ideias complexas. Interfaces intuitivas.",

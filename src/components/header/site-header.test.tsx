@@ -1,6 +1,6 @@
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import enUsDictionary from '@/i18n/dictionaries/en-us.json'
 
@@ -21,9 +21,22 @@ vi.mock('next/image', () => ({
   ),
 }))
 
+function setScrollY(value: number) {
+  Object.defineProperty(window, 'scrollY', {
+    configurable: true,
+    writable: true,
+    value,
+  })
+}
+
 describe('SiteHeader', () => {
-  it('renders a header landmark with all 6 navigation items and updates active state on click', async () => {
+  afterEach(() => {
+    setScrollY(0)
+  })
+
+  it('starts hidden at scroll top, reveals after passing the scroll threshold, and updates active section on click', async () => {
     const user = userEvent.setup()
+    setScrollY(0)
 
     render(
       <SiteHeader
@@ -33,7 +46,15 @@ describe('SiteHeader', () => {
       />,
     )
 
-    expect(screen.getByRole('banner')).toBeVisible()
+    const banner = screen.getByRole('banner')
+    expect(banner).toHaveAttribute('data-revealed', 'false')
+
+    act(() => {
+      setScrollY(120)
+      window.dispatchEvent(new Event('scroll'))
+    })
+
+    expect(banner).toHaveAttribute('data-revealed', 'true')
     expect(
       screen.getByRole('navigation', {
         name: enUsDictionary.header.navAriaLabel,

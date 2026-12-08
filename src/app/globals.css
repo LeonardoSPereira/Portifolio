@@ -10,6 +10,7 @@
 
 :root {
   color-scheme: dark;
+  --header-height: 4rem; /* 64px */
 
   /* Backgrounds (Dark) */
   --color-bg-void: #060706;
@@ -302,5 +303,168 @@
   }
   html {
     @apply font-sans;
+  }
+}
+
+/* ==========================================================================
+   Hero Section Layout & GPU-Composited Ambient Keyframes
+   ========================================================================== */
+
+@media (min-width: 64rem) {
+  :root {
+    --header-height: 4.5rem; /* 72px */
+  }
+}
+
+@keyframes hero-star-twinkle {
+  0%,
+  100% {
+    opacity: var(--star-min, 0.16);
+    transform: scale(0.86);
+  }
+  50% {
+    opacity: var(--star-max, 0.92);
+    transform: scale(1.25);
+  }
+}
+
+@keyframes hero-bloom-breathe {
+  0%,
+  100% {
+    opacity: 0.22;
+  }
+  50% {
+    opacity: 0.31;
+  }
+}
+
+@keyframes hero-planet-rotate {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+@keyframes hero-orbit-desktop {
+  from {
+    transform: rotate(-167deg);
+  }
+  to {
+    transform: rotate(-70deg);
+  }
+}
+
+@keyframes hero-orbit-counter-desktop {
+  from {
+    transform: rotate(167deg);
+  }
+  to {
+    transform: rotate(70deg);
+  }
+}
+
+@keyframes hero-orbit-mobile {
+  from {
+    transform: rotate(-155deg);
+  }
+  to {
+    transform: rotate(-25deg);
+  }
+}
+
+@keyframes hero-orbit-counter-mobile {
+  from {
+    transform: rotate(155deg);
+  }
+  to {
+    transform: rotate(25deg);
+  }
+}
+
+@keyframes hero-orbit-fade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  7%,
+  93% {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-live-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+.hero-star {
+  animation: hero-star-twinkle var(--star-duration, 4.5s) ease-in-out
+    var(--star-delay, 0s) infinite;
+  will-change: opacity, transform;
+}
+
+.hero-bloom {
+  animation: hero-bloom-breathe 8s ease-in-out infinite;
+  will-change: opacity;
+}
+
+.hero-planet-meridian {
+  animation: hero-planet-rotate 48s linear infinite;
+  will-change: transform;
+}
+
+.hero-live-dot {
+  animation: hero-live-pulse 2.4s ease-in-out infinite;
+}
+
+.hero-orbit-pivot-mobile {
+  animation:
+    hero-orbit-mobile var(--orbit-duration, 40s) linear var(--orbit-delay, 0s)
+      infinite,
+    hero-orbit-fade var(--orbit-duration, 40s) linear var(--orbit-delay, 0s)
+      infinite;
+  will-change: transform, opacity;
+}
+
+.hero-orbit-badge-mobile {
+  animation: hero-orbit-counter-mobile var(--orbit-duration, 40s) linear
+    var(--orbit-delay, 0s) infinite;
+  will-change: transform;
+}
+
+.hero-orbit-pivot-desktop {
+  animation:
+    hero-orbit-desktop var(--orbit-duration, 40s) linear var(--orbit-delay, 0s)
+      infinite,
+    hero-orbit-fade var(--orbit-duration, 40s) linear var(--orbit-delay, 0s)
+      infinite;
+  will-change: transform, opacity;
+}
+
+.hero-orbit-badge-desktop {
+  animation: hero-orbit-counter-desktop var(--orbit-duration, 40s) linear
+    var(--orbit-delay, 0s) infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-star,
+  .hero-bloom,
+  .hero-planet-meridian,
+  .hero-live-dot,
+  .hero-orbit-pivot-mobile,
+  .hero-orbit-badge-mobile,
+  .hero-orbit-pivot-desktop,
+  .hero-orbit-badge-desktop {
+    animation-play-state: paused !important;
   }
 }
