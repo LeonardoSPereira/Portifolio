@@ -3,6 +3,41 @@
     "title": "Leonardo Pereira — Portfolio",
     "description": "Software engineer crafting complex ideas into intuitive interfaces."
   },
+  "header": {
+    "brandAriaLabel": "Leonardo Pereira — Home",
+    "navAriaLabel": "Primary navigation",
+    "mobileNavEyebrow": "NAVIGATION // SECTIONS",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "preferences": "PREFERENCES",
+    "cta": "Send a transmission",
+    "sections": {
+      "home": {
+        "short": "Home",
+        "mobile": "Home"
+      },
+      "about": {
+        "short": "About",
+        "mobile": "About"
+      },
+      "work": {
+        "short": "Work",
+        "mobile": "Selected Work"
+      },
+      "stack": {
+        "short": "Stack",
+        "mobile": "The Stack"
+      },
+      "approach": {
+        "short": "Approach",
+        "mobile": "The Method"
+      },
+      "contact": {
+        "short": "Contact",
+        "mobile": "Contact"
+      }
+    }
+  },
   "home": {
     "eyebrow": "00 // I18N VERIFICATION",
     "headline": "Complex ideas. Intuitive interfaces.",

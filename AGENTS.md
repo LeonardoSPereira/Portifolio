@@ -52,17 +52,14 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 ## Automated testing
 
 - Implement or extend automated tests only after the user explicitly confirms that the feature is complete and requests the testing phase. During feature development, propose test scenarios in the implementation plan, but do not write them or infer authorization from progress. This timing rule does not prohibit manual validation, lint/type checks, or running existing tests; keep coverage thresholds and CI requirements unchanged.
-
 - Follow `documents/automated-testing-implementation.md` for the implemented test structure, commands, mocking conventions, coverage scope, and CI behavior.
 - Keep `documents/plans/automated-testing-foundation-plan.md` focused on the approved automated-testing implementation plan. Do not add current test inventories, test counts, measured coverage, or routine test-change notes to it.
 - Update the testing implementation guide only when test infrastructure, configuration, commands, CI behavior, or contributor conventions materially change. Routine additions or edits to test cases do not require documentation changes.
 - Maintain global and per-file Vitest coverage thresholds of at least 80% for statements, branches, functions, and lines. Do not exclude frontend-authored modules merely to satisfy the thresholds.
-- Co-locate tests with source where practical. A single test file may cover multiple small sibling modules when they form one cohesive boundary and share setup, as in `src/http/routes/auth/session-routes.test.ts`.
+- Every authored source file under `src/` must have its own co-located test file (`foo.ts` → `foo.test.ts`, `foo.tsx` → `foo.test.tsx`, or `foo.dom.test.ts`), except explicitly excluded vendored UI primitives (`src/components/ui/**`), declaration/type-only files (`**/*.d.ts`), static JSON dictionaries (`src/i18n/dictionaries/**`), and thin library re-exports (`src/lib/zod.ts`). Additional cross-file integration test files (e.g., `*.integration.test.tsx`) are allowed to verify multiple files working together in sync, but they do not replace each file's dedicated test file.
 - Use the Node Vitest project for `*.test.ts`, the jsdom project for `*.test.tsx`, and `*.dom.test.ts` for non-React TypeScript that requires DOM APIs.
 - Name all Playwright test files `*.e2e.test.ts`; use `*.setup.e2e.test.ts` for setup-project tests and keep them excluded from browser scenario projects.
-- Use the shared MSW server and Orval-generated response factories for HTTP tests. Override behavior per test with `server.use()`, reject unhandled requests, and never call production or homologation services.
-- Never manually edit or directly test `src/http/generated/**`; generated clients and mocks remain excluded from test discovery and coverage.
-- Before completing test changes, run the relevant focused tests, `npm run test:coverage`, `npm run lint`, and `npx tsc --noEmit`. Run the relevant Playwright command when browser behavior, routing, authentication, network fixtures, or E2E configuration changes.
+- Before completing test changes, run the relevant focused tests, `pnpm run test:coverage`, `pnpm run lint`, and `npx tsc --noEmit`. Run the relevant Playwright command when browser behavior, routing, i18n, performance, or E2E configuration changes.
 
 ## Components and Next.js boundaries
 
@@ -117,19 +114,6 @@ Within components and hooks, keep declarations in this order:
 - Put application-facing third-party integrations under `src/adapters/`.
 - Put general-purpose helper functions in `src/utils/`, not `src/lib/`.
 - Before keeping a pure helper inside a component, evaluate whether it is independent of that component and reusable elsewhere. Move general formatting, parsing, and conversion helpers to a focused module under `src/utils/`; keep only feature-specific presentation and domain mapping helpers near the component.
-
-## Generated code and avatar SDK
-
-- Server Actions that return results must always include `success`, nullable `data`, and nullable `error`. Success returns populated data with `error: null`; failure returns `data: null` with a serializable error message. Use a discriminated union to keep these states consistent.
-- Put every HTTP request behind a named exported function under `src/http/`. Components, hooks, and other application code must call that function instead of calling `fetch` or an HTTP client directly. Generated API functions already satisfy this rule; do not wrap them solely to relocate the request.
-- Never manually edit files under `src/http/generated/`. Consume generated imperative API functions directly when a React Query hook is not appropriate.
-- Pass generated API response objects directly to consumers when their contract already provides the required data. Do not add mapper functions solely to flatten, rename, or default fields that the consuming component can read safely from the generated type.
-- In components, prefer generated React Query mutation hooks over generated imperative API functions. Pass the expected application error type, such as `AppError`, as the hook's error generic.
-- Configure mutation lifecycle behavior through the generated hook's `mutation` options: put success notifications and navigation in `onSuccess`, and handle typed application errors plus a generic fallback in `onError`.
-- Obtain the React Query client with `useQueryClient()` in the component or hook and use that captured instance for cache operations. Do not extract the query client from mutation lifecycle callback arguments, and declare callback parameters only when their values are actually needed.
-- Destructure and alias the mutation executor with a domain-specific name, such as `mutateAsync: signUp`, and destructure `isPending` for loading and disabled UI states.
-- Keep form submit handlers focused on mapping validated form data to the generated API request payload and invoking the aliased mutation executor. Do not duplicate mutation success or error side effects in the submit handler.
-- Access avatar SDKs only through the adapter boundary documented in `documents/avatar-agent-sdk-abstraction.md`; do not import provider SDKs from components, hooks, or general utilities.
 
 ## SEO and accessibility
 

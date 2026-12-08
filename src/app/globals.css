@@ -1,9 +1,11 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
 
 /* ==========================================================================
-   Semantic Color Tokens
-   Dark Mode is the default theme; Light Mode is activated via `.light` or
-   `[data-theme='light']` on an ancestor element (e.g., `<html>`).
+   Semantic Color Tokens (Dark Mode Only)
    ========================================================================== */
 
 :root {
@@ -37,40 +39,40 @@
   --color-border-accent-faint: rgba(163, 230, 53, 0.14);
   --color-border-subtle-14: rgba(255, 255, 255, 0.14);
   --color-border-surface: #0d0f0d;
-}
 
-.light,
-[data-theme='light'] {
-  color-scheme: light;
-
-  /* Backgrounds (Light) */
-  --color-bg-void: #e1e6e1;
-  --color-bg-canvas: #fafafa;
-  --color-bg-surface: #ffffff;
-  --color-bg-elevated: #f4f4f5;
-  --color-bg-accent: #65a30d;
-  --color-bg-accent-glow: #a3e635;
-  --color-bg-accent-subtle: rgba(132, 204, 22, 0.14);
-  --color-bg-accent-halo: rgba(132, 204, 22, 0.24);
-  --color-bg-glass: rgba(255, 255, 255, 0.86);
-
-  /* Text (Light) */
-  --color-text-bright: #000000;
-  --color-text-primary: #18181b;
-  --color-text-subtle: #3f3f46;
-  --color-text-secondary: #52525b;
-  --color-text-muted: #71717a;
-  --color-text-accent: #4d7c0f;
-  --color-text-on-accent: #ffffff;
-
-  /* Borders (Light) */
-  --color-border-accent: #65a30d;
-  --color-border-accent-strong: rgba(101, 163, 13, 0.7);
-  --color-border-accent-medium: rgba(101, 163, 13, 0.45);
-  --color-border-accent-subtle: rgba(101, 163, 13, 0.26);
-  --color-border-accent-faint: rgba(24, 24, 27, 0.1);
-  --color-border-subtle-14: rgba(24, 24, 27, 0.14);
-  --color-border-surface: #e4e4e7;
+  /* shadcn/ui Semantic Tokens (mapped to Dark Mode Style Guide) */
+  --background: var(--color-bg-canvas);
+  --foreground: var(--color-text-primary);
+  --card: var(--color-bg-surface);
+  --card-foreground: var(--color-text-primary);
+  --popover: var(--color-bg-surface);
+  --popover-foreground: var(--color-text-primary);
+  --primary: var(--color-bg-accent);
+  --primary-foreground: var(--color-text-on-accent);
+  --secondary: var(--color-bg-elevated);
+  --secondary-foreground: var(--color-text-primary);
+  --muted: var(--color-bg-elevated);
+  --muted-foreground: var(--color-text-secondary);
+  --accent: var(--color-bg-accent);
+  --accent-foreground: var(--color-text-on-accent);
+  --destructive: oklch(0.637 0.237 25.331);
+  --border: var(--color-border-subtle-14);
+  --input: var(--color-border-subtle-14);
+  --ring: var(--color-border-accent);
+  --chart-1: #a3e635;
+  --chart-2: #84cc16;
+  --chart-3: #d9ff70;
+  --chart-4: #65a30d;
+  --chart-5: #4a574a;
+  --radius: 0.5rem; /* 8px */
+  --sidebar: var(--color-bg-void);
+  --sidebar-foreground: var(--color-text-primary);
+  --sidebar-primary: var(--color-bg-accent);
+  --sidebar-primary-foreground: var(--color-text-on-accent);
+  --sidebar-accent: var(--color-bg-elevated);
+  --sidebar-accent-foreground: var(--color-text-primary);
+  --sidebar-border: var(--color-border-subtle-14);
+  --sidebar-ring: var(--color-border-accent);
 }
 
 /* ==========================================================================
@@ -81,6 +83,7 @@
 @theme inline {
   /* Fonts */
   --font-display: var(--font-space-grotesk), sans-serif;
+  --font-heading: var(--font-space-grotesk), sans-serif;
   --font-sans: var(--font-dm-sans), sans-serif;
   --font-mono: var(--font-space-mono), monospace;
 
@@ -128,6 +131,39 @@
   --border-color-subtle-14: var(--color-border-subtle-14);
   --border-color-surface: var(--color-border-surface);
 
+  /* shadcn/ui Color Utilities */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
   /* Border Radius Scale */
   --radius-none: 0;
   --radius-sm: 0.25rem; /* 4px */
@@ -136,6 +172,7 @@
   --radius-xl: 1rem; /* 16px */
   --radius-2xl: 1.25rem; /* 20px */
   --radius-3xl: 1.5rem; /* 24px */
+  --radius-4xl: 2rem; /* 32px */
   --radius-full: 9999px;
 }
 
@@ -256,3 +293,14 @@
   letter-spacing: 0.0625rem; /* 1px */
 }
 
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
