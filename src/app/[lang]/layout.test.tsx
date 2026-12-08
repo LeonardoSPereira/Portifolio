@@ -1,4 +1,14 @@
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+
+const { mockEnv } = vi.hoisted(() => ({
+  mockEnv: {
+    NEXT_PUBLIC_SITE_URL: undefined as string | undefined,
+  },
+}))
+
+vi.mock('@/env', () => ({
+  env: mockEnv,
+}))
 
 vi.mock('next/root-params', () => ({
   lang: vi.fn(),
@@ -17,18 +27,26 @@ vi.mock('@/components/header/site-header', () => ({
 import RootLayout, { generateMetadata, generateStaticParams } from './layout'
 
 describe('RootLayout', () => {
+  afterEach(() => {
+    mockEnv.NEXT_PUBLIC_SITE_URL = undefined
+    vi.unstubAllEnvs()
+  })
+
   it('generates static params for all supported locales', async () => {
     const params = await generateStaticParams()
 
     expect(params).toEqual([{ lang: 'en-us' }, { lang: 'pt-br' }])
   })
 
-  it('generates localized SEO metadata with canonical, hreflang, and OpenGraph locales', async () => {
+  it('generates localized SEO metadata with canonical, hreflang, OpenGraph, and localhost metadataBase fallback', async () => {
+    vi.stubEnv('VERCEL_PROJECT_PRODUCTION_URL', '')
+
     const metadata = await generateMetadata({
       params: Promise.resolve({ lang: 'pt-br' }),
       children: null,
     })
 
+    expect(metadata.metadataBase?.toString()).toBe('http://localhost:3000/')
     expect(metadata.title).toBe('Leonardo Pereira — Portfólio')
     expect(metadata.alternates).toEqual({
       canonical: '/pt-br',
@@ -43,6 +61,30 @@ describe('RootLayout', () => {
       alternateLocale: ['en_US'],
       type: 'website',
     })
+  })
+
+  it('resolves metadataBase from VERCEL_PROJECT_PRODUCTION_URL and prioritizes NEXT_PUBLIC_SITE_URL', async () => {
+    vi.stubEnv('VERCEL_PROJECT_PRODUCTION_URL', 'portifolio.vercel.app')
+
+    const vercelMetadata = await generateMetadata({
+      params: Promise.resolve({ lang: 'en-us' }),
+      children: null,
+    })
+
+    expect(vercelMetadata.metadataBase?.toString()).toBe(
+      'https://portifolio.vercel.app/',
+    )
+
+    mockEnv.NEXT_PUBLIC_SITE_URL = 'https://leonardopereira.dev'
+
+    const customMetadata = await generateMetadata({
+      params: Promise.resolve({ lang: 'en-us' }),
+      children: null,
+    })
+
+    expect(customMetadata.metadataBase?.toString()).toBe(
+      'https://leonardopereira.dev/',
+    )
   })
 
   it('falls back to default locale metadata for unsupported lang params', async () => {

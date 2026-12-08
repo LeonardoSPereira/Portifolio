@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 import { DM_Sans, Space_Grotesk, Space_Mono } from 'next/font/google'
 
 import { SiteHeader } from '@/components/header/site-header'
+import { env } from '@/env'
 import {
   DEFAULT_LOCALE,
   isValidLocale,
@@ -33,6 +34,18 @@ const spaceMono = Space_Mono({
   variable: '--font-space-mono',
 })
 
+function resolveMetadataBase(): URL {
+  if (env.NEXT_PUBLIC_SITE_URL) {
+    return new URL(env.NEXT_PUBLIC_SITE_URL)
+  }
+
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return new URL(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`)
+  }
+
+  return new URL('http://localhost:3000')
+}
+
 export async function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }))
 }
@@ -51,6 +64,7 @@ export async function generateMetadata({
   ).map((locale) => LOCALE_OG_LOCALE[locale])
 
   return {
+    metadataBase: resolveMetadataBase(),
     title: dict.metadata.title,
     description: dict.metadata.description,
     alternates: {
