@@ -3,6 +3,41 @@
     "title": "Leonardo Pereira — Portfólio",
     "description": "Engenheiro de software transformando ideias complexas em interfaces intuitivas."
   },
+  "header": {
+    "brandAriaLabel": "Leonardo Pereira — Início",
+    "navAriaLabel": "Navegação principal",
+    "mobileNavEyebrow": "NAVEGAÇÃO // SEÇÕES",
+    "openMenu": "Abrir menu de navegação",
+    "closeMenu": "Fechar menu de navegação",
+    "preferences": "PREFERÊNCIAS",
+    "cta": "Enviar uma transmissão",
+    "sections": {
+      "home": {
+        "short": "Início",
+        "mobile": "Início"
+      },
+      "about": {
+        "short": "Sobre",
+        "mobile": "Sobre"
+      },
+      "work": {
+        "short": "Projetos",
+        "mobile": "Projetos Selecionados"
+      },
+      "stack": {
+        "short": "Stack",
+        "mobile": "A Stack"
+      },
+      "approach": {
+        "short": "Método",
+        "mobile": "O Método"
+      },
+      "contact": {
+        "short": "Contato",
+        "mobile": "Contato"
+      }
+    }
+  },
   "home": {
     "eyebrow": "00 // VERIFICAÇÃO DE I18N",
     "headline": "Ideias complexas. Interfaces intuitivas.",

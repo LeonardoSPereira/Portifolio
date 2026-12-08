@@ -1,0 +1,147 @@
+name: Tests
+
+# Branch protection on `main` should require `Tests / pr-gate` so future Vercel
+# production deployments only proceed after all automated checks pass.
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NEXT_PUBLIC_CONTACT_EMAIL: ${{ secrets.NEXT_PUBLIC_CONTACT_EMAIL }}
+  NEXT_PUBLIC_GITHUB_URL: ${{ secrets.NEXT_PUBLIC_GITHUB_URL }}
+  NEXT_PUBLIC_LINKEDIN_URL: ${{ secrets.NEXT_PUBLIC_LINKEDIN_URL }}
+
+jobs:
+  pr-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PLAYWRIGHT_MAX_FAILURES: 1
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 'lts/*'
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        id: lint
+        run: pnpm run lint
+
+      - name: Run tests with coverage
+        id: vitest
+        run: pnpm run test:coverage -- --reporter=default --reporter=json --outputFile.json=test-results/vitest-report.json
+
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Run Chromium E2E tests
+        id: e2e
+        run: pnpm run test:e2e:chromium -- --workers=1
+
+      - name: Build test summary
+        if: always()
+        env:
+          LINT_OUTCOME: ${{ steps.lint.outcome }}
+          VITEST_OUTCOME: ${{ steps.vitest.outcome }}
+          E2E_OUTCOME: ${{ steps.e2e.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const readJson = (p) => {
+              try { return JSON.parse(fs.readFileSync(p, "utf8")); } catch { return null; }
+            };
+            const vitest = readJson("test-results/vitest-report.json");
+            const coverage = readJson("coverage/coverage-summary.json");
+            const playwright = readJson("test-results/playwright-report.json");
+            const summary = {
+              runUrl: process.env.RUN_URL,
+              steps: {
+                lint: process.env.LINT_OUTCOME || "skipped",
+                vitest: process.env.VITEST_OUTCOME || "skipped",
+                e2e: process.env.E2E_OUTCOME || "skipped",
+              },
+              vitest: vitest ? {
+                passedSuites: vitest.numPassedTestSuites,
+                failedSuites: vitest.numFailedTestSuites,
+                totalSuites: vitest.numTotalTestSuites,
+                passedTests: vitest.numPassedTests,
+                failedTests: vitest.numFailedTests,
+                totalTests: vitest.numTotalTests,
+              } : null,
+              coverage: coverage?.total ? {
+                statements: coverage.total.statements?.pct ?? null,
+                branches: coverage.total.branches?.pct ?? null,
+                functions: coverage.total.functions?.pct ?? null,
+                lines: coverage.total.lines?.pct ?? null,
+              } : null,
+              e2e: playwright?.stats ? {
+                passed: playwright.stats.expected ?? 0,
+                failed: playwright.stats.unexpected ?? 0,
+                flaky: playwright.stats.flaky ?? 0,
+                skipped: playwright.stats.skipped ?? 0,
+              } : null,
+            };
+            fs.mkdirSync("test-results", { recursive: true });
+            fs.writeFileSync("test-results/test-summary.json", JSON.stringify(summary, null, 2));
+          '
+
+      - name: Upload test summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-summary-pr
+          path: test-results/test-summary.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-pr
+          path: coverage/
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-pr
+          path: playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Upload Playwright failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-diagnostics-pr
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7

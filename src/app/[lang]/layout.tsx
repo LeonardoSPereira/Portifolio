@@ -3,6 +3,7 @@ import '../globals.css'
 import type { Metadata } from 'next'
 import { DM_Sans, Space_Grotesk, Space_Mono } from 'next/font/google'
 
+import { SiteHeader } from '@/components/header/site-header'
 import {
   DEFAULT_LOCALE,
   isValidLocale,
@@ -76,18 +77,25 @@ export default async function RootLayout({
 }: LayoutProps<'/[lang]'>) {
   const { lang } = await params
   const resolvedLang = isValidLocale(lang) ? lang : DEFAULT_LOCALE
+  const dict = await getDictionary(resolvedLang)
 
   return (
     <html
       lang={LOCALE_HTML_LANG[resolvedLang]}
+      data-scroll-behavior="smooth"
       className={cn(
         spaceGrotesk.variable,
         dmSans.variable,
         spaceMono.variable,
-        'h-full antialiased',
+        'h-full scroll-smooth antialiased',
       )}
     >
       <body className="flex min-h-full flex-col bg-canvas font-sans text-primary">
+        <SiteHeader
+          locale={resolvedLang}
+          dict={dict.header}
+          languageSwitcherLabels={dict.languageSwitcher}
+        />
         {children}
       </body>
     </html>
