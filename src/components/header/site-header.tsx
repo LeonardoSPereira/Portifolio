@@ -8,8 +8,12 @@ import { HeaderNavItem } from '@/components/header/header-nav-item'
 import { NAV_SECTION_IDS } from '@/components/header/nav-items'
 import { LanguageSwitcher } from '@/components/language-switcher'
 import { useActiveSection } from '@/hooks/use-active-section'
+import { useScrollThreshold } from '@/hooks/use-scroll-threshold'
 import type { Locale } from '@/i18n/config'
 import type { Dictionary } from '@/i18n/get-dictionary'
+import { cn } from '@/lib/utils'
+
+const HEADER_REVEAL_SCROLL_THRESHOLD = 80
 
 interface SiteHeaderProps {
   locale: Locale
@@ -23,11 +27,20 @@ export function SiteHeader({
   languageSwitcherLabels,
 }: SiteHeaderProps) {
   const { activeSection, selectSection } = useActiveSection('home')
+  const isRevealed = useScrollThreshold(HEADER_REVEAL_SCROLL_THRESHOLD)
 
   return (
     <MotionConfig reducedMotion="user">
-      <header className="sticky top-0 z-50 w-full border-b border-accent-faint bg-canvas/90 backdrop-blur-md lg:border-b-0 lg:bg-transparent lg:bg-linear-to-b lg:from-void/90 lg:via-canvas/70 lg:to-canvas/15">
-        <div className="flex items-center justify-between px-5 py-3.5 md:px-8 lg:px-16 lg:py-4 xl:px-40">
+      <header
+        data-revealed={isRevealed}
+        className={cn(
+          'fixed inset-x-0 top-0 z-50 w-full border-b border-accent-faint bg-canvas/90 backdrop-blur-md transition-[translate,opacity] duration-300 ease-out focus-within:translate-y-0 focus-within:opacity-100 motion-reduce:transition-none lg:border-b-0 lg:bg-transparent lg:bg-linear-to-b lg:from-void/90 lg:via-canvas/70 lg:to-canvas/15',
+          isRevealed
+            ? 'translate-y-0 opacity-100'
+            : 'pointer-events-none -translate-y-full opacity-0 focus-within:pointer-events-auto',
+        )}
+      >
+        <div className="flex h-16 items-center justify-between px-5 md:px-8 lg:h-18 lg:px-16 xl:px-40">
           <HeaderBrand locale={locale} ariaLabel={dict.brandAriaLabel} />
 
           <nav

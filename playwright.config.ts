@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
 const PORT = 3100
-const BASE_URL = `http://127.0.0.1:${PORT}`
+const BASE_URL = process.env.PLAYWRIGHT_BASE_URL ?? `http://127.0.0.1:${PORT}`
 
 const maxFailures = process.env.PLAYWRIGHT_MAX_FAILURES
   ? Number(process.env.PLAYWRIGHT_MAX_FAILURES)
@@ -41,15 +41,17 @@ export default defineConfig({
       use: { ...devices['Desktop Safari'] },
     },
   ],
-  webServer: {
-    command: `pnpm exec next dev --hostname 127.0.0.1 --port ${PORT}`,
-    url: BASE_URL,
-    reuseExistingServer: false,
-    timeout: 120_000,
-    env: {
-      NEXT_PUBLIC_CONTACT_EMAIL: 'test@leonardopereira.dev',
-      NEXT_PUBLIC_GITHUB_URL: 'https://github.com/test-user',
-      NEXT_PUBLIC_LINKEDIN_URL: 'https://linkedin.com/in/test-user',
-    },
-  },
+  webServer: process.env.PLAYWRIGHT_BASE_URL
+    ? undefined
+    : {
+        command: `pnpm exec next dev --hostname 127.0.0.1 --port ${PORT}`,
+        url: BASE_URL,
+        reuseExistingServer: false,
+        timeout: 120_000,
+        env: {
+          NEXT_PUBLIC_CONTACT_EMAIL: 'test@leonardopereira.dev',
+          NEXT_PUBLIC_GITHUB_URL: 'https://github.com/test-user',
+          NEXT_PUBLIC_LINKEDIN_URL: 'https://linkedin.com/in/test-user',
+        },
+      },
 })
