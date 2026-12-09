@@ -70,7 +70,7 @@ export function LanguageSwitcher({
         lang={LOCALE_HTML_LANG[currentLocale]}
         aria-label={`${labels.label}: ${nextLanguageName}`}
         className={cn(
-          'type-mono-micro inline-flex size-9 items-center justify-center rounded-full border border-accent-faint bg-glass font-bold text-accent transition-colors hover:border-accent-subtle hover:bg-accent-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
+          'type-mono-micro border-accent-faint bg-glass text-accent hover:border-accent-subtle hover:bg-accent-subtle inline-flex size-9 items-center justify-center rounded-full border font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
           className,
         )}
       >
@@ -84,7 +84,7 @@ export function LanguageSwitcher({
       role="group"
       aria-label={labels.label}
       className={cn(
-        'inline-flex items-center gap-1 rounded-full border border-accent-faint bg-glass p-1',
+        'border-accent-faint bg-glass inline-flex items-center gap-1 rounded-full border p-1',
         className,
       )}
     >
@@ -110,7 +110,7 @@ export function LanguageSwitcher({
             className={cn(
               'type-mono-micro relative rounded-full px-2.5 py-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
               isActive
-                ? 'font-bold text-primary'
+                ? 'text-primary font-bold'
                 : 'text-muted hover:text-primary',
             )}
           >
@@ -118,7 +118,7 @@ export function LanguageSwitcher({
               <motion.span
                 layoutId={layoutId}
                 transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                className="absolute inset-0 rounded-full bg-foreground/10"
+                className="bg-foreground/10 absolute inset-0 rounded-full"
                 aria-hidden="true"
               />
             )}

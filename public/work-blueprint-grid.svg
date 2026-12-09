@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="624" viewBox="0 0 940 624" fill="none">
+  <defs>
+    <pattern id="blueprint-dots" x="27" y="67" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#A3E635" fill-opacity="0.16" />
+    </pattern>
+  </defs>
+  <rect width="940" height="624" fill="url(#blueprint-dots)" />
+</svg>

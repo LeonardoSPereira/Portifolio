@@ -34,18 +34,18 @@ export function SiteHeader({
       <header
         data-revealed={isRevealed}
         className={cn(
-          'fixed inset-x-0 top-0 z-50 w-full border-b border-accent-faint bg-canvas/90 backdrop-blur-md transition-[translate,opacity] duration-300 ease-out focus-within:translate-y-0 focus-within:opacity-100 motion-reduce:transition-none lg:border-b-0 lg:bg-transparent lg:bg-linear-to-b lg:from-void/90 lg:via-canvas/70 lg:to-canvas/15',
+          'border-accent-faint bg-canvas/90 lg:from-void/90 lg:via-canvas/70 lg:to-canvas/15 fixed inset-x-0 top-0 z-50 w-full border-b backdrop-blur-md transition-[translate,opacity] duration-300 ease-out focus-within:translate-y-0 focus-within:opacity-100 motion-reduce:transition-none lg:border-b-0 lg:bg-transparent lg:bg-linear-to-b',
           isRevealed
             ? 'translate-y-0 opacity-100'
             : 'pointer-events-none -translate-y-full opacity-0 focus-within:pointer-events-auto',
         )}
       >
-        <div className="flex h-16 items-center justify-between px-5 md:px-8 lg:h-18 lg:px-16 xl:px-40">
+        <div className="flex h-16 items-center justify-between px-5 md:px-8 lg:h-18 lg:px-12 xl:px-16 2xl:px-20">
           <HeaderBrand locale={locale} ariaLabel={dict.brandAriaLabel} />
 
           <nav
             aria-label={dict.navAriaLabel}
-            className="hidden items-center gap-1 rounded-full border border-accent-faint bg-glass px-1.5 py-1 md:flex lg:border-accent-subtle lg:px-2"
+            className="border-accent-faint bg-glass lg:border-accent-subtle hidden items-center gap-1 rounded-full border px-1.5 py-1 md:flex lg:px-2"
           >
             {NAV_SECTION_IDS.map((id) => (
               <HeaderNavItem

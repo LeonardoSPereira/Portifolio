@@ -45,6 +45,320 @@
     "cta": "Explore selected work",
     "srTechStackLabel": "Core technologies"
   },
+  "about": {
+    "headline": {
+      "staticLine": "Part engineer,",
+      "fixedPrefix": "part ",
+      "swappingPhrases": [
+        "pilot.",
+        "gamer.",
+        "space fanatic.",
+        "motorsport fan."
+      ],
+      "srFullText": "Part engineer, part pilot, gamer, space fanatic, and motorsport fan."
+    },
+    "portraitAlt": "Portrait of Leonardo Pereira in front of the Sydney Opera House",
+    "lead": "I’m Leonardo Pereira, a developer based between Anápolis, Brazil, and the internet. I care about readable systems, thoughtful defaults, and products that respect people’s attention.",
+    "body": "I’m an airplane pilot now exploring new horizons in software development.",
+    "facts": [
+      {
+        "id": "based-in",
+        "label": "BASED IN",
+        "value": "Anápolis, BR · UTC−03",
+        "compactValue": "Anápolis · BR",
+        "compactBelow": "md"
+      },
+      {
+        "id": "focus",
+        "label": "FOCUS",
+        "value": "Full-Stack Systems",
+        "compactValue": "Full-Stack",
+        "compactBelow": "md"
+      },
+      {
+        "id": "languages",
+        "label": "LANGUAGES",
+        "value": "Portuguese · English",
+        "compactValue": "PT · EN",
+        "compactBelow": "lg"
+      }
+    ],
+    "timeline": {
+      "header": "TIMELINE // CAREER TRAJECTORY",
+      "items": [
+        {
+          "id": "air-force",
+          "year": "2017 – 2021",
+          "title": "Joined the Air Force",
+          "description": "Approved to join the Brazilian Air Force, where my journey to become a pilot began. Those years were foundational for my growth both personally and professionally.",
+          "active": false
+        },
+        {
+          "id": "pilot-license",
+          "year": "2021",
+          "title": "Airplane Pilot License",
+          "description": "Completed my basic training as an airplane pilot and earned my license from the Brazilian aeronautical authority.",
+          "active": false
+        },
+        {
+          "id": "australia-exchange",
+          "year": "2023",
+          "title": "Exchange Program in Australia",
+          "description": "Decided to explore the world through a language exchange program in Sydney, Australia — an incredible chance to experience new cultures and challenges.",
+          "active": false
+        },
+        {
+          "id": "software-developer",
+          "year": "2023 — NOW",
+          "title": "Software Developer",
+          "description": "Started my journey as a software engineer, building primarily front-end and mobile applications alongside back-end APIs.",
+          "active": true
+        }
+      ]
+    }
+  },
+  "work": {
+    "heading": "A few things I’ve helped make clearer.",
+    "subtitle": "A mix of shipped products, architectures, and the details that made them feel right.",
+    "tablistLabel": "Selected projects",
+    "hudPrefix": "ARCHITECTURE",
+    "protectedLabel": "PROTECTED",
+    "pauseCycleLabel": "Pause",
+    "resumeCycleLabel": "Resume",
+    "pauseCycleAriaLabel": "Pause automatic project cycling",
+    "resumeCycleAriaLabel": "Resume automatic project cycling",
+    "projects": [
+      {
+        "id": "offline-fleet",
+        "index": "01",
+        "slug": "01_OFFLINE_FLEET",
+        "title": "Offline Fleet Operations",
+        "categoryLabel": "2 MOBILE + 1 WEB · NEXT.JS",
+        "summary": "3-in-1 transport platform — two offline-first mobile apps and a Next.js web dashboard with resilient local SQLite sync.",
+        "tags": ["Next.js", "React Native", "Expo", "SQLite"],
+        "telemetry": [
+          { "label": "ROLE", "value": "PLATFORM OWNER" },
+          { "label": "SCOPE", "value": "2 MOBILE + 1 WEB" },
+          { "label": "ARCHITECTURE", "value": "OFFLINE SYNC" }
+        ],
+        "preview": {
+          "entry": {
+            "id": "01",
+            "tag": "01 // ENTRY",
+            "title": "3-App Ecosystem",
+            "highlights": ["2 React Native / Expo apps", "Next.js web dashboard"]
+          },
+          "core": {
+            "id": "02",
+            "tag": "02 // CORE RUNTIME",
+            "title": "Sync & Domain Core",
+            "highlights": [
+              "Service/repository split",
+              "Sync queue design",
+              "Retry & background jobs"
+            ]
+          },
+          "branchTop": {
+            "id": "03",
+            "tag": "03 // REMOTE",
+            "title": "Fleet Services",
+            "highlights": [
+              "Typed API services",
+              "Realtime lat/lng GPS location"
+            ]
+          },
+          "branchBottom": {
+            "id": "04",
+            "tag": "04 // LOCAL DATA",
+            "title": "SQLite Persistence",
+            "highlights": ["SQLite local storage", "Local data repositories"]
+          }
+        }
+      },
+      {
+        "id": "telehealth-video",
+        "index": "02",
+        "slug": "02_TELEHEALTH_VIDEO",
+        "title": "Telehealth Video Systems",
+        "categoryLabel": "2 SEPARATE APPS · WEBRTC",
+        "summary": "Two independent telehealth products (one web, one mobile) delivering scheduling, payments, and real-time WebRTC calls.",
+        "tags": ["React", "React Native", "WebRTC", "WebSocket"],
+        "telemetry": [
+          { "label": "SCOPE", "value": "2 INDEPENDENT APPS" },
+          { "label": "SURFACES", "value": "1 WEB · 1 MOBILE" },
+          { "label": "CORE", "value": "WEBRTC + WS" }
+        ],
+        "preview": {
+          "entry": {
+            "id": "01",
+            "tag": "01 // ENTRY",
+            "title": "2 Separate Apps",
+            "highlights": ["Web telehealth platform", "Standalone mobile app"]
+          },
+          "core": {
+            "id": "02",
+            "tag": "02 // CORE RUNTIME",
+            "title": "WebRTC Video Core",
+            "highlights": [
+              "Cross-device video calls",
+              "Connection recovery",
+              "Media state controls"
+            ]
+          },
+          "branchTop": {
+            "id": "03",
+            "tag": "03 // CAPABILITIES",
+            "title": "Care & Payments",
+            "highlights": ["WebRTC calling flows", "Scheduling & payments"]
+          },
+          "branchBottom": {
+            "id": "04",
+            "tag": "04 // REALTIME",
+            "title": "Signaling & QA",
+            "highlights": ["WebSocket signaling", "Device-level testing"]
+          }
+        }
+      },
+      {
+        "id": "data-governance",
+        "index": "03",
+        "slug": "03_DATA_GOVERNANCE",
+        "title": "Data Governance Mobile App",
+        "categoryLabel": "MOBILE · MVVM ARCHITECTURE",
+        "summary": "Reworked a production mobile app around MVVM and feature modules, improving separation of concerns and testability.",
+        "tags": ["React Native", "TypeScript", "Jest", "Maestro"],
+        "telemetry": [
+          { "label": "ROLE", "value": "ARCHITECTURE" },
+          { "label": "IMPACT", "value": "STORE RELEASE" },
+          { "label": "QUALITY", "value": "JEST + MAESTRO" }
+        ],
+        "preview": {
+          "entry": {
+            "id": "01",
+            "tag": "01 // ENTRY",
+            "title": "Feature Screens",
+            "highlights": ["Production mobile app", "Feature-based screens"]
+          },
+          "core": {
+            "id": "02",
+            "tag": "02 // CORE RUNTIME",
+            "title": "MVVM Modules",
+            "highlights": [
+              "MVVM boundaries",
+              "Feature modules",
+              "Dependency isolation"
+            ]
+          },
+          "branchTop": {
+            "id": "03",
+            "tag": "03 // DISTRIBUTION",
+            "title": "Store Releases",
+            "highlights": ["App Store release", "Google Play release"]
+          },
+          "branchBottom": {
+            "id": "04",
+            "tag": "04 // QUALITY",
+            "title": "Automated Tests",
+            "highlights": ["Jest unit tests", "Maestro E2E tests"]
+          }
+        }
+      },
+      {
+        "id": "agri-commerce",
+        "index": "04",
+        "slug": "04_AGRI_COMMERCE",
+        "title": "Global Agri-Commerce App",
+        "categoryLabel": "MOBILE + EXPO WEB · I18N",
+        "summary": "Global agricultural commodities app — mobile-first with Expo Web adaptations across 3 locales.",
+        "tags": ["React Native", "Expo Web", "i18next", "TypeScript"],
+        "telemetry": [
+          { "label": "DOMAIN", "value": "GLOBAL AGRI-TRADE" },
+          { "label": "SURFACES", "value": "MOBILE + EXPO WEB" },
+          { "label": "LOCALES", "value": "3 LANGUAGES" }
+        ],
+        "preview": {
+          "entry": {
+            "id": "01",
+            "tag": "01 // ENTRY",
+            "title": "Adaptive Surfaces",
+            "highlights": ["Mobile-first Expo app", "Expo Web adaptations"]
+          },
+          "core": {
+            "id": "02",
+            "tag": "02 // CORE RUNTIME",
+            "title": "Trade & i18n Core",
+            "highlights": [
+              "Shared mobile/web UI",
+              "3-locale i18next engine",
+              "Agricultural commodity flows"
+            ]
+          },
+          "branchTop": {
+            "id": "03",
+            "tag": "03 // MARKET",
+            "title": "Global Commodities",
+            "highlights": [
+              "Agricultural commodities trade",
+              "API-driven workflows"
+            ]
+          },
+          "branchBottom": {
+            "id": "04",
+            "tag": "04 // COMPLIANCE",
+            "title": "Country Docs",
+            "highlights": [
+              "Docs adapted per launch country",
+              "BR CNPJ · US EIN · CN USCC"
+            ]
+          }
+        }
+      },
+      {
+        "id": "ai-avatar-commerce",
+        "index": "05",
+        "slug": "05_AI_AVATAR_COMMERCE",
+        "title": "AI Avatar Commerce Platform",
+        "categoryLabel": "NEXT.JS · AI AVATAR COMMERCE",
+        "summary": "Multi-tenant AI avatar storefront with a provider-agnostic avatar SDK adapter, subscription billing, and typed OpenAPI clients.",
+        "tags": ["Next.js", "TypeScript", "React Query", "Playwright"],
+        "telemetry": [
+          { "label": "ROLE", "value": "FRONTEND OWNER" },
+          { "label": "CORE", "value": "AVATAR SDK ADAPTER" },
+          { "label": "QUALITY", "value": "VITEST + E2E" }
+        ],
+        "preview": {
+          "entry": {
+            "id": "01",
+            "tag": "01 // ENTRY",
+            "title": "Storefront & Studio",
+            "highlights": ["Next.js App Router UI", "URL-backed nuqs state"]
+          },
+          "core": {
+            "id": "02",
+            "tag": "02 // CORE RUNTIME",
+            "title": "Avatar SDK Adapter",
+            "highlights": [
+              "Provider-agnostic layer",
+              "Realtime session control",
+              "AI video call & live chat"
+            ]
+          },
+          "branchTop": {
+            "id": "03",
+            "tag": "03 // COMMERCE",
+            "title": "Billing & Auth",
+            "highlights": ["Subscription management", "Protected store routes"]
+          },
+          "branchBottom": {
+            "id": "04",
+            "tag": "04 // DATA & QA",
+            "title": "Typed API & Tests",
+            "highlights": ["Orval OpenAPI + MSW", "Vitest + Playwright E2E"]
+          }
+        }
+      }
+    ]
+  },
   "home": {
     "eyebrow": "00 // I18N VERIFICATION",
     "headline": "Complex ideas. Intuitive interfaces.",

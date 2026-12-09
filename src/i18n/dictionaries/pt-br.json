@@ -45,6 +45,320 @@
     "cta": "Explorar projetos selecionados",
     "srTechStackLabel": "Tecnologias principais"
   },
+  "about": {
+    "headline": {
+      "staticLine": "Parte engenheiro,",
+      "fixedPrefix": "parte ",
+      "swappingPhrases": [
+        "piloto.",
+        "gamer.",
+        "entusiasta espacial.",
+        "fã de automobilismo."
+      ],
+      "srFullText": "Parte engenheiro, parte piloto, gamer, entusiasta espacial e fã de automobilismo."
+    },
+    "portraitAlt": "Foto de Leonardo Pereira em frente à Ópera de Sydney",
+    "lead": "Sou Leonardo Pereira, desenvolvedor baseado entre Anápolis, no Brasil, e a internet. Me importo com sistemas legíveis, padrões bem pensados e produtos que respeitam a atenção das pessoas.",
+    "body": "Sou piloto de avião e hoje exploro novos horizontes no desenvolvimento de software.",
+    "facts": [
+      {
+        "id": "based-in",
+        "label": "BASEADO EM",
+        "value": "Anápolis, BR · UTC−03",
+        "compactValue": "Anápolis · BR",
+        "compactBelow": "md"
+      },
+      {
+        "id": "focus",
+        "label": "FOCO",
+        "value": "Sistemas Full-Stack",
+        "compactValue": "Full-Stack",
+        "compactBelow": "md"
+      },
+      {
+        "id": "languages",
+        "label": "IDIOMAS",
+        "value": "Português · Inglês",
+        "compactValue": "PT · EN",
+        "compactBelow": "lg"
+      }
+    ],
+    "timeline": {
+      "header": "LINHA DO TEMPO // TRAJETÓRIA PROFISSIONAL",
+      "items": [
+        {
+          "id": "air-force",
+          "year": "2017 – 2021",
+          "title": "Ingresso na Força Aérea",
+          "description": "Aprovado para ingressar na Força Aérea Brasileira, onde comecei minha jornada para me tornar piloto. Esses anos foram fundamentais para o meu crescimento pessoal e profissional.",
+          "active": false
+        },
+        {
+          "id": "pilot-license",
+          "year": "2021",
+          "title": "Licença de Piloto de Avião",
+          "description": "Concluí minha formação básica como piloto de avião e obtive minha licença pela autoridade aeronáutica brasileira.",
+          "active": false
+        },
+        {
+          "id": "australia-exchange",
+          "year": "2023",
+          "title": "Intercâmbio na Austrália",
+          "description": "Decidi explorar o mundo por meio de um intercâmbio de idiomas em Sydney, na Austrália — uma oportunidade incrível para vivenciar novas culturas e desafios.",
+          "active": false
+        },
+        {
+          "id": "software-developer",
+          "year": "2023 — ATUAL",
+          "title": "Desenvolvedor de Software",
+          "description": "Iniciei minha trajetória como engenheiro de software, desenvolvendo principalmente aplicações front-end e mobile, além de APIs back-end.",
+          "active": true
+        }
+      ]
+    }
+  },
+  "work": {
+    "heading": "Algumas coisas que ajudei a tornar mais claras.",
+    "subtitle": "Uma mistura de produtos lançados, arquiteturas e os detalhes que fizeram tudo fazer sentido.",
+    "tablistLabel": "Projetos selecionados",
+    "hudPrefix": "ARQUITETURA",
+    "protectedLabel": "PROTEGIDO",
+    "pauseCycleLabel": "Pausar",
+    "resumeCycleLabel": "Retomar",
+    "pauseCycleAriaLabel": "Pausar troca automática de projetos",
+    "resumeCycleAriaLabel": "Retomar troca automática de projetos",
+    "projects": [
+      {
+        "id": "offline-fleet",
+        "index": "01",
+        "slug": "01_FROTA_OFFLINE",
+        "title": "Operações de Frota Offline",
+        "categoryLabel": "2 MOBILE + 1 WEB · NEXT.JS",
+        "summary": "Plataforma de transporte 3 em 1 — dois apps mobile offline-first e um painel web em Next.js com sincronização local resiliente em SQLite.",
+        "tags": ["Next.js", "React Native", "Expo", "SQLite"],
+        "telemetry": [
+          { "label": "PAPEL", "value": "DONO DA PLATAFORMA" },
+          { "label": "ESCOPO", "value": "2 MOBILE + 1 WEB" },
+          { "label": "ARQUITETURA", "value": "SYNC OFFLINE" }
+        ],
+        "preview": {
+          "entry": {
+            "id": "01",
+            "tag": "01 // ENTRADA",
+            "title": "Ecossistema de 3 Apps",
+            "highlights": ["2 apps React Native / Expo", "Painel web em Next.js"]
+          },
+          "core": {
+            "id": "02",
+            "tag": "02 // NÚCLEO RUNTIME",
+            "title": "Núcleo de Sync e Domínio",
+            "highlights": [
+              "Separação serviço/repositório",
+              "Design de fila de sincronização",
+              "Retentativas e jobs em segundo plano"
+            ]
+          },
+          "branchTop": {
+            "id": "03",
+            "tag": "03 // REMOTO",
+            "title": "Serviços de Frota",
+            "highlights": [
+              "Serviços de API tipados",
+              "Localização GPS lat/lng real"
+            ]
+          },
+          "branchBottom": {
+            "id": "04",
+            "tag": "04 // DADOS LOCAIS",
+            "title": "Persistência SQLite",
+            "highlights": ["Armazenamento local SQLite", "Repositórios locais de dados"]
+          }
+        }
+      },
+      {
+        "id": "telehealth-video",
+        "index": "02",
+        "slug": "02_TELEMEDICINA_VIDEO",
+        "title": "Sistemas de Telemedicina por Vídeo",
+        "categoryLabel": "2 APPS INDEPENDENTES · WEBRTC",
+        "summary": "Dois produtos independentes de telemedicina (um web, um mobile) com agendamentos, pagamentos e videochamadas em tempo real via WebRTC.",
+        "tags": ["React", "React Native", "WebRTC", "WebSocket"],
+        "telemetry": [
+          { "label": "ESCOPO", "value": "2 APPS INDEPENDENTES" },
+          { "label": "PLATAFORMAS", "value": "1 WEB · 1 MOBILE" },
+          { "label": "NÚCLEO", "value": "WEBRTC + WS" }
+        ],
+        "preview": {
+          "entry": {
+            "id": "01",
+            "tag": "01 // ENTRADA",
+            "title": "2 Apps Independentes",
+            "highlights": ["Plataforma web de telemedicina", "App mobile dedicado"]
+          },
+          "core": {
+            "id": "02",
+            "tag": "02 // NÚCLEO RUNTIME",
+            "title": "Núcleo de Vídeo WebRTC",
+            "highlights": [
+              "Videochamadas entre dispositivos",
+              "Recuperação de conexão",
+              "Controles de estado de mídia"
+            ]
+          },
+          "branchTop": {
+            "id": "03",
+            "tag": "03 // RECURSOS",
+            "title": "Atendimento e Pagamentos",
+            "highlights": ["Fluxos de chamada WebRTC", "Agendamento e pagamentos"]
+          },
+          "branchBottom": {
+            "id": "04",
+            "tag": "04 // TEMPO REAL",
+            "title": "Sinalização e QA",
+            "highlights": ["Sinalização WebSocket", "Testes em dispositivos reais"]
+          }
+        }
+      },
+      {
+        "id": "data-governance",
+        "index": "03",
+        "slug": "03_GOVERNANCA_DADOS",
+        "title": "App Mobile de Governança de Dados",
+        "categoryLabel": "MOBILE · ARQUITETURA MVVM",
+        "summary": "Reestruturação de um app mobile em produção com MVVM e módulos por funcionalidade, elevando a separação de responsabilidades e a testabilidade.",
+        "tags": ["React Native", "TypeScript", "Jest", "Maestro"],
+        "telemetry": [
+          { "label": "PAPEL", "value": "ARQUITETURA" },
+          { "label": "IMPACTO", "value": "PUBLICAÇÃO NAS LOJAS" },
+          { "label": "QUALIDADE", "value": "JEST + MAESTRO" }
+        ],
+        "preview": {
+          "entry": {
+            "id": "01",
+            "tag": "01 // ENTRADA",
+            "title": "Telas por Funcionalidade",
+            "highlights": ["App mobile em produção", "Telas organizadas por módulo"]
+          },
+          "core": {
+            "id": "02",
+            "tag": "02 // NÚCLEO RUNTIME",
+            "title": "Módulos MVVM",
+            "highlights": [
+              "Fronteiras MVVM",
+              "Módulos por funcionalidade",
+              "Isolamento de dependências"
+            ]
+          },
+          "branchTop": {
+            "id": "03",
+            "tag": "03 // DISTRIBUIÇÃO",
+            "title": "Publicação nas Lojas",
+            "highlights": ["Publicação na App Store", "Publicação na Google Play"]
+          },
+          "branchBottom": {
+            "id": "04",
+            "tag": "04 // QUALIDADE",
+            "title": "Testes Automatizados",
+            "highlights": ["Testes unitários com Jest", "Testes E2E com Maestro"]
+          }
+        }
+      },
+      {
+        "id": "agri-commerce",
+        "index": "04",
+        "slug": "04_AGRO_COMERCIO",
+        "title": "App Global de Comércio Agrícola",
+        "categoryLabel": "MOBILE + EXPO WEB · I18N",
+        "summary": "Aplicativo global de commodities agrícolas — mobile-first com adaptações para Expo Web em 3 idiomas.",
+        "tags": ["React Native", "Expo Web", "i18next", "TypeScript"],
+        "telemetry": [
+          { "label": "DOMÍNIO", "value": "COMÉRCIO AGRÍCOLA GLOBAL" },
+          { "label": "PLATAFORMAS", "value": "MOBILE + EXPO WEB" },
+          { "label": "IDIOMAS", "value": "3 IDIOMAS" }
+        ],
+        "preview": {
+          "entry": {
+            "id": "01",
+            "tag": "01 // ENTRADA",
+            "title": "Interfaces Adaptativas",
+            "highlights": ["App Expo mobile-first", "Adaptações para Expo Web"]
+          },
+          "core": {
+            "id": "02",
+            "tag": "02 // NÚCLEO RUNTIME",
+            "title": "Núcleo Comercial e i18n",
+            "highlights": [
+              "UI compartilhada mobile/web",
+              "Motor i18next em 3 idiomas",
+              "Fluxos de commodities agrícolas"
+            ]
+          },
+          "branchTop": {
+            "id": "03",
+            "tag": "03 // MERCADO",
+            "title": "Commodities Globais",
+            "highlights": [
+              "Negociação de commodities",
+              "Fluxos orientados a API"
+            ]
+          },
+          "branchBottom": {
+            "id": "04",
+            "tag": "04 // DOCUMENTAÇÃO",
+            "title": "Conformidade Local",
+            "highlights": [
+              "Documentos adaptados por país",
+              "BR CNPJ · EUA EIN · CN USCC"
+            ]
+          }
+        }
+      },
+      {
+        "id": "ai-avatar-commerce",
+        "index": "05",
+        "slug": "05_AVATARES_IA",
+        "title": "Plataforma de Avatares IA",
+        "categoryLabel": "NEXT.JS · COMÉRCIO DE AVATARES IA",
+        "summary": "Loja multi-tenant de avatares de IA com adaptador agnóstico de SDK de avatares, cobrança por assinatura e clientes OpenAPI tipados.",
+        "tags": ["Next.js", "TypeScript", "React Query", "Playwright"],
+        "telemetry": [
+          { "label": "PAPEL", "value": "LÍDER FRONTEND" },
+          { "label": "NÚCLEO", "value": "ADAPTADOR SDK AVATAR" },
+          { "label": "QUALIDADE", "value": "VITEST + E2E" }
+        ],
+        "preview": {
+          "entry": {
+            "id": "01",
+            "tag": "01 // ENTRADA",
+            "title": "Loja e Estúdio",
+            "highlights": ["UI Next.js App Router", "Estado em URL com nuqs"]
+          },
+          "core": {
+            "id": "02",
+            "tag": "02 // NÚCLEO RUNTIME",
+            "title": "Adaptador SDK de Avatares",
+            "highlights": [
+              "Camada agnóstica de provedor",
+              "Controle de sessão em tempo real",
+              "Videochamada e chat com IA"
+            ]
+          },
+          "branchTop": {
+            "id": "03",
+            "tag": "03 // COMÉRCIO",
+            "title": "Assinaturas e Auth",
+            "highlights": ["Gestão de assinaturas", "Rotas protegidas da loja"]
+          },
+          "branchBottom": {
+            "id": "04",
+            "tag": "04 // DADOS E QA",
+            "title": "API Tipada e Testes",
+            "highlights": ["Orval OpenAPI + MSW", "Vitest + Playwright E2E"]
+          }
+        }
+      }
+    ]
+  },
   "home": {
     "eyebrow": "00 // VERIFICAÇÃO DE I18N",
     "headline": "Ideias complexas. Interfaces intuitivas.",
