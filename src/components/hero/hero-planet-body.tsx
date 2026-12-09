@@ -42,9 +42,9 @@ export function HeroPlanetBody({ radius, className }: HeroPlanetBodyProps) {
           boxShadow:
             'inset 2px 2px 14px rgba(217, 255, 112, 0.32), 0 0 28px rgba(163, 230, 53, 0.28)',
         }}
-        className="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full border border-accent-medium bg-void"
+        className="border-accent-medium bg-void absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full border"
       >
-        <div className="hero-planet-meridian flex h-full w-[200%] text-accent opacity-60">
+        <div className="hero-planet-meridian text-accent flex h-full w-[200%] opacity-60">
           <HeroPlanetMeridian />
           <HeroPlanetMeridian />
         </div>

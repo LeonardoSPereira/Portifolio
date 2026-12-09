@@ -42,7 +42,7 @@ export function HeaderMobileDrawerLink({
           'flex w-full items-center justify-between rounded-lg border px-4 py-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
           isActive
             ? 'border-accent-subtle bg-accent-subtle text-accent'
-            : 'border-transparent text-primary hover:bg-surface',
+            : 'text-primary hover:bg-surface border-transparent',
         )}
       >
         <span className="flex items-center gap-3">

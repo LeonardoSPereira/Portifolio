@@ -36,7 +36,7 @@ export function HeaderBrand({
         priority
         className="size-7 shrink-0 lg:size-8"
       />
-      <span className="font-display text-sm font-bold tracking-tight whitespace-nowrap text-primary">
+      <span className="font-display text-primary text-sm font-bold tracking-tight whitespace-nowrap">
         Leonardo Pereira
       </span>
     </Link>

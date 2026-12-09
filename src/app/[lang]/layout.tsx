@@ -104,7 +104,7 @@ export default async function RootLayout({
         'h-full scroll-smooth antialiased',
       )}
     >
-      <body className="flex min-h-full flex-col bg-canvas font-sans text-primary">
+      <body className="bg-canvas text-primary flex min-h-full flex-col font-sans">
         <SiteHeader
           locale={resolvedLang}
           dict={dict.header}

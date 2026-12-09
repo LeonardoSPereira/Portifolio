@@ -36,7 +36,7 @@ export function HeaderNavItem({
         <motion.span
           layoutId="header-active-nav"
           transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-          className="absolute inset-0 rounded-full bg-accent-subtle"
+          className="bg-accent-subtle absolute inset-0 rounded-full"
           aria-hidden="true"
         />
       )}

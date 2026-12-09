@@ -16,6 +16,7 @@
     "test:e2e:ui": "playwright test --ui"
   },
   "dependencies": {
+    "@animate-ui/react": "^2.4.6",
     "@base-ui/react": "^1.9.0",
     "@t3-oss/env-nextjs": "^0.13.11",
     "class-variance-authority": "^0.7.1",
@@ -49,6 +50,7 @@
     "eslint-plugin-simple-import-sort": "^14.0.0",
     "jsdom": "^31.0.1",
     "prettier": "^3.10.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vite-tsconfig-paths": "^6.1.1",

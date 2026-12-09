@@ -106,17 +106,17 @@ export function HeroOrbitRingSet({ mode, className }: HeroOrbitRingSetProps) {
                 }
               >
                 {/* Glowing satellite node locked dead-center on the orbit track */}
-                <span className="absolute top-0 left-0 inline-flex size-3 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent-halo">
-                  <span className="size-1.5 rounded-full bg-accent" />
+                <span className="bg-accent-halo absolute top-0 left-0 inline-flex size-3 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full">
+                  <span className="bg-accent size-1.5 rounded-full" />
                 </span>
 
                 {/* Horizontal upright tech pill tethered right beside the node */}
-                <div className="absolute top-0 left-3.5 inline-flex -translate-y-1/2 items-center gap-2 rounded-full border border-accent-subtle bg-glass px-3 py-1.5 shadow-lg backdrop-blur-sm">
-                  <span className="size-1.5 shrink-0 rounded-full bg-accent" />
-                  <span className="font-mono text-xs font-bold whitespace-nowrap text-primary">
+                <div className="border-accent-subtle bg-glass absolute top-0 left-3.5 inline-flex -translate-y-1/2 items-center gap-2 rounded-full border px-3 py-1.5 shadow-lg backdrop-blur-sm">
+                  <span className="bg-accent size-1.5 shrink-0 rounded-full" />
+                  <span className="text-primary font-mono text-xs font-bold whitespace-nowrap">
                     {satellite.name}
                   </span>
-                  <span className="hidden font-mono text-xs whitespace-nowrap text-accent sm:inline">
+                  <span className="text-accent hidden font-mono text-xs whitespace-nowrap sm:inline">
                     {satellite.code}
                   </span>
                 </div>

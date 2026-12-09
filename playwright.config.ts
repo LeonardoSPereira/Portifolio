@@ -52,6 +52,7 @@ export default defineConfig({
           NEXT_PUBLIC_CONTACT_EMAIL: 'test@leonardopereira.dev',
           NEXT_PUBLIC_GITHUB_URL: 'https://github.com/test-user',
           NEXT_PUBLIC_LINKEDIN_URL: 'https://linkedin.com/in/test-user',
+          NEXT_PUBLIC_PROFILE_PHOTO_URL: '',
         },
       },
 })
