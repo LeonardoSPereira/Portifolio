@@ -359,6 +359,211 @@
       }
     ]
   },
+  "stack": {
+    "heading": "Tools I reach for when the idea gets real.",
+    "subtitle": "A focused toolkit for shipping thoughtful, resilient products across web, mobile, and backend.",
+    "core": {
+      "eyebrow": "01 // CORE DAILY STACK",
+      "items": [
+        {
+          "id": "react",
+          "index": "01",
+          "name": "React",
+          "role": "UI Runtime"
+        },
+        {
+          "id": "nextjs",
+          "index": "02",
+          "name": "Next.js",
+          "role": "Full-Stack Web"
+        },
+        {
+          "id": "react-native",
+          "index": "03",
+          "name": "React Native",
+          "role": "Native Mobile"
+        },
+        {
+          "id": "expo",
+          "index": "04",
+          "name": "Expo",
+          "role": "Mobile & Web"
+        },
+        {
+          "id": "typescript",
+          "index": "05",
+          "name": "TypeScript",
+          "role": "Strict Types"
+        },
+        {
+          "id": "tailwind",
+          "index": "06",
+          "name": "Tailwind CSS",
+          "role": "Utility UI"
+        }
+      ]
+    },
+    "backend": {
+      "eyebrow": "02 // DATA & BACKEND",
+      "title": "Connectivity & Backend",
+      "items": [
+        {
+          "id": "webrtc",
+          "name": "WebRTC",
+          "tag": "VIDEO / AUDIO"
+        },
+        {
+          "id": "websockets",
+          "name": "WebSockets",
+          "tag": "REALTIME"
+        },
+        {
+          "id": "sqlite-sync",
+          "name": "SQLite Sync",
+          "tag": "OFFLINE-FIRST"
+        },
+        {
+          "id": "react-query",
+          "name": "React Query",
+          "tag": "CACHE / SYNC"
+        },
+        {
+          "id": "orval-openapi",
+          "name": "Orval / OpenAPI",
+          "tag": "TYPED CLIENTS"
+        },
+        {
+          "id": "nodejs",
+          "name": "Node.js",
+          "tag": "FASTIFY / NESTJS"
+        },
+        {
+          "id": "postgresql",
+          "name": "PostgreSQL",
+          "tag": "RELATIONAL DB"
+        },
+        {
+          "id": "docker",
+          "name": "Docker",
+          "tag": "CONTAINERS"
+        }
+      ]
+    },
+    "systems": {
+      "eyebrow": "03 // SYSTEMS & QUALITY",
+      "title": "Craft & Confidence",
+      "items": [
+        {
+          "id": "design-systems",
+          "name": "Design Systems",
+          "tag": "TOKENS & UI"
+        },
+        {
+          "id": "motion",
+          "name": "Motion",
+          "tag": "SPRING PHYSICS"
+        },
+        {
+          "id": "vitest-jest",
+          "name": "Vitest & Jest",
+          "tag": "UNIT / MSW"
+        },
+        {
+          "id": "playwright",
+          "name": "Playwright",
+          "tag": "WEB E2E"
+        },
+        {
+          "id": "maestro",
+          "name": "Maestro",
+          "tag": "MOBILE E2E"
+        },
+        {
+          "id": "mvvm-modules",
+          "name": "MVVM Modules",
+          "tag": "ARCHITECTURE"
+        },
+        {
+          "id": "i18next",
+          "name": "i18next",
+          "tag": "MULTI-LOCALE"
+        },
+        {
+          "id": "github-actions",
+          "name": "GitHub Actions",
+          "tag": "CI / CD"
+        }
+      ]
+    },
+    "a11y": {
+      "highlightStatus": "Highlighting tools connected to {name}",
+      "clearStatus": "Showing full stack"
+    }
+  },
+  "approach": {
+    "heading": "Right analysis first. Verified continuously.",
+    "subtitle": "Every build starts by understanding the problem with the team, choosing the right approach from those constraints, and validating continuously with QA and users.",
+    "trajectoryAriaLabel": "Four-step delivery trajectory from discovery to continuous verification",
+    "steps": [
+      {
+        "id": "discover",
+        "eyebrow": "01 // DISCOVER",
+        "trajectoryLabel": "01 · DISCOVER",
+        "collaborators": "+ PRODUCT · UI/UX · CLIENT",
+        "title": "Clarify the intent",
+        "description": "Unpack user workflows, business goals, and hidden edge cases together with Product, UI/UX Design, and stakeholders before writing code.",
+        "pills": ["Clear scope", "User & client goals"]
+      },
+      {
+        "id": "architect",
+        "eyebrow": "02 // ANALYZE & ARCHITECT",
+        "trajectoryLabel": "02 · ANALYZE & ARCHITECT",
+        "collaborators": "+ BACKEND · PRODUCT",
+        "title": "Analyze how to build it",
+        "description": "Translate Step 01’s requirements, constraints, and scale needs into the right technical approach — weighing tradeoffs and boundaries before committing to code.",
+        "pills": ["Solution analysis", "Tradeoff clarity"]
+      },
+      {
+        "id": "build",
+        "eyebrow": "03 // BUILD",
+        "trajectoryLabel": "03 · BUILD & VALIDATE",
+        "collaborators": "+ BACKEND · UI/UX · USERS",
+        "title": "Build & validate early",
+        "description": "Ship responsive screens and resilient edge/offline states in tight vertical slices — validating real flows early with UI Design and users.",
+        "pills": ["Vertical slices", "User validation"]
+      },
+      {
+        "id": "verify",
+        "eyebrow": "04 // VERIFY",
+        "trajectoryLabel": "04 · VERIFY & SHIP",
+        "collaborators": "+ QA · CLIENT SIGN-OFF",
+        "title": "Verify & ship sharp",
+        "description": "Partner continuously with QA and clients on automated unit & E2E suites, regression checks, and final polish before every release.",
+        "pills": ["Continuous QA", "Client validation"]
+      }
+    ],
+    "a11y": {
+      "focusStatus": "Focused on step {label}",
+      "resetStatus": "Reset to default method overview"
+    }
+  },
+  "contact": {
+    "eyebrow": "DIRECT TRANSMISSION",
+    "headline": ["Have a complex idea?", "Let’s put it in orbit."],
+    "subtitle": "Web platforms, offline-first mobile apps, or systems that need clean architecture — send a transmission and let’s talk.",
+    "cta": "Send a transmission",
+    "mailto": {
+      "subject": "Project inquiry — Let's put an idea in orbit",
+      "body": "Hi Leonardo,\n\nI saw your portfolio and would love to talk about a project.\n\nHere's a quick overview:\n"
+    },
+    "footer": {
+      "craftNote": "Designed, written, and coded with care.",
+      "copyright": "© {year} Leonardo Pereira",
+      "githubLabel": "GitHub",
+      "linkedinLabel": "LinkedIn",
+      "navAriaLabel": "Social and contact links"
+    }
+  },
   "home": {
     "eyebrow": "00 // I18N VERIFICATION",
     "headline": "Complex ideas. Intuitive interfaces.",
