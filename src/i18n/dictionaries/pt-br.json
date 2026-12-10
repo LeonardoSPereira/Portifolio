@@ -359,6 +359,211 @@
       }
     ]
   },
+  "stack": {
+    "heading": "Ferramentas que uso quando a ideia ganha forma.",
+    "subtitle": "Um conjunto focado para entregar produtos bem pensados e resilientes em web, mobile e backend.",
+    "core": {
+      "eyebrow": "01 // STACK PRINCIPAL",
+      "items": [
+        {
+          "id": "react",
+          "index": "01",
+          "name": "React",
+          "role": "Runtime de UI"
+        },
+        {
+          "id": "nextjs",
+          "index": "02",
+          "name": "Next.js",
+          "role": "Web Full-Stack"
+        },
+        {
+          "id": "react-native",
+          "index": "03",
+          "name": "React Native",
+          "role": "Mobile Nativo"
+        },
+        {
+          "id": "expo",
+          "index": "04",
+          "name": "Expo",
+          "role": "Mobile & Web"
+        },
+        {
+          "id": "typescript",
+          "index": "05",
+          "name": "TypeScript",
+          "role": "Tipagem Estrita"
+        },
+        {
+          "id": "tailwind",
+          "index": "06",
+          "name": "Tailwind CSS",
+          "role": "UI Utilitária"
+        }
+      ]
+    },
+    "backend": {
+      "eyebrow": "02 // DADOS & BACKEND",
+      "title": "Conectividade & Backend",
+      "items": [
+        {
+          "id": "webrtc",
+          "name": "WebRTC",
+          "tag": "VÍDEO / ÁUDIO"
+        },
+        {
+          "id": "websockets",
+          "name": "WebSockets",
+          "tag": "TEMPO REAL"
+        },
+        {
+          "id": "sqlite-sync",
+          "name": "SQLite Sync",
+          "tag": "OFFLINE-FIRST"
+        },
+        {
+          "id": "react-query",
+          "name": "React Query",
+          "tag": "CACHE / SYNC"
+        },
+        {
+          "id": "orval-openapi",
+          "name": "Orval / OpenAPI",
+          "tag": "CLIENTES TIPADOS"
+        },
+        {
+          "id": "nodejs",
+          "name": "Node.js",
+          "tag": "FASTIFY / NESTJS"
+        },
+        {
+          "id": "postgresql",
+          "name": "PostgreSQL",
+          "tag": "BANCO RELACIONAL"
+        },
+        {
+          "id": "docker",
+          "name": "Docker",
+          "tag": "CONTÊINERES"
+        }
+      ]
+    },
+    "systems": {
+      "eyebrow": "03 // SISTEMAS & QUALIDADE",
+      "title": "Qualidade & Arquitetura",
+      "items": [
+        {
+          "id": "design-systems",
+          "name": "Design Systems",
+          "tag": "TOKENS & UI"
+        },
+        {
+          "id": "motion",
+          "name": "Motion",
+          "tag": "ANIMAÇÃO FÍSICA"
+        },
+        {
+          "id": "vitest-jest",
+          "name": "Vitest & Jest",
+          "tag": "UNITÁRIO / MSW"
+        },
+        {
+          "id": "playwright",
+          "name": "Playwright",
+          "tag": "E2E WEB"
+        },
+        {
+          "id": "maestro",
+          "name": "Maestro",
+          "tag": "E2E MOBILE"
+        },
+        {
+          "id": "mvvm-modules",
+          "name": "MVVM Modules",
+          "tag": "ARQUITETURA"
+        },
+        {
+          "id": "i18next",
+          "name": "i18next",
+          "tag": "MULTI-IDIOMA"
+        },
+        {
+          "id": "github-actions",
+          "name": "GitHub Actions",
+          "tag": "CI / CD"
+        }
+      ]
+    },
+    "a11y": {
+      "highlightStatus": "Destacando ferramentas conectadas a {name}",
+      "clearStatus": "Exibindo toda a stack"
+    }
+  },
+  "approach": {
+    "heading": "Análise certa primeiro. Validado continuamente.",
+    "subtitle": "Cada entrega começa entendendo o problema com o time, escolhendo a abordagem certa a partir das restrições e validando continuamente com QA e usuários.",
+    "trajectoryAriaLabel": "Trajetória de entrega em quatro etapas, da descoberta à verificação contínua",
+    "steps": [
+      {
+        "id": "discover",
+        "eyebrow": "01 // DESCOBERTA",
+        "trajectoryLabel": "01 · DESCOBERTA",
+        "collaborators": "+ PRODUTO · UI/UX · CLIENTE",
+        "title": "Clarificar a intenção",
+        "description": "Desdobrar fluxos de usuário, objetivos de negócio e casos de borda ocultos junto com Produto, Design UI/UX e stakeholders antes de escrever código.",
+        "pills": ["Escopo claro", "Metas de usuário e cliente"]
+      },
+      {
+        "id": "architect",
+        "eyebrow": "02 // ANÁLISE & ARQUITETURA",
+        "trajectoryLabel": "02 · ANÁLISE & ARQUITETURA",
+        "collaborators": "+ BACKEND · PRODUTO",
+        "title": "Analisar como construir",
+        "description": "Traduzir requisitos, restrições e necessidades de escala da etapa 01 na abordagem técnica certa — ponderando tradeoffs e fronteiras antes de codar.",
+        "pills": ["Análise de solução", "Clareza de tradeoffs"]
+      },
+      {
+        "id": "build",
+        "eyebrow": "03 // CONSTRUÇÃO",
+        "trajectoryLabel": "03 · CONSTRUIR & VALIDAR",
+        "collaborators": "+ BACKEND · UI/UX · USUÁRIOS",
+        "title": "Construir e validar cedo",
+        "description": "Entregar telas responsivas e estados offline/de borda resilientes em fatias verticais curtas — validando fluxos reais cedo com Design UI e usuários.",
+        "pills": ["Fatias verticais", "Validação com usuários"]
+      },
+      {
+        "id": "verify",
+        "eyebrow": "04 // VERIFICAÇÃO",
+        "trajectoryLabel": "04 · VERIFICAR & ENTREGAR",
+        "collaborators": "+ QA · APROVAÇÃO DO CLIENTE",
+        "title": "Verificar e entregar afiado",
+        "description": "Atuar continuamente com QA e clientes em suítes automatizadas unitárias e E2E, checagens de regressão e acabamento final antes de cada release.",
+        "pills": ["QA contínuo", "Validação do cliente"]
+      }
+    ],
+    "a11y": {
+      "focusStatus": "Foco na etapa {label}",
+      "resetStatus": "Visão padrão do método restaurada"
+    }
+  },
+  "contact": {
+    "eyebrow": "TRANSMISSÃO DIRETA",
+    "headline": ["Tem uma ideia complexa?", "Vamos colocá-la em órbita."],
+    "subtitle": "Plataformas web, apps mobile offline-first ou sistemas que pedem arquitetura limpa — envie uma transmissão e vamos conversar.",
+    "cta": "Enviar uma transmissão",
+    "mailto": {
+      "subject": "Contato sobre projeto — Vamos colocar uma ideia em órbita",
+      "body": "Olá Leonardo,\n\nVi seu portfólio e gostaria de conversar sobre um projeto.\n\nAqui vai um resumo rápido:\n"
+    },
+    "footer": {
+      "craftNote": "Projetado, escrito e codificado com cuidado.",
+      "copyright": "© {year} Leonardo Pereira",
+      "githubLabel": "GitHub",
+      "linkedinLabel": "LinkedIn",
+      "navAriaLabel": "Links sociais e de contato"
+    }
+  },
   "home": {
     "eyebrow": "00 // VERIFICAÇÃO DE I18N",
     "headline": "Ideias complexas. Interfaces intuitivas.",

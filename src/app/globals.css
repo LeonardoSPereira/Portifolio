@@ -464,7 +464,90 @@
   .hero-orbit-pivot-mobile,
   .hero-orbit-badge-mobile,
   .hero-orbit-pivot-desktop,
-  .hero-orbit-badge-desktop {
+  .hero-orbit-badge-desktop,
+  .contact-orbit-cw,
+  .contact-orbit-ccw,
+  .contact-zenith-halo {
     animation-play-state: paused !important;
   }
+}
+
+.stack-core-surface {
+  background-image: radial-gradient(
+    ellipse at 39% 39%,
+    #141e0d 0%,
+    #0a0b0b 100%
+  );
+}
+
+.method-trajectory-surface {
+  background-image: radial-gradient(
+    ellipse at 20% 0%,
+    #16210e 0%,
+    #0a0b0a 68%,
+    #070707 100%
+  );
+}
+
+.contact-section-surface {
+  background-image: linear-gradient(
+    to bottom,
+    #060607 0%,
+    #070807 65%,
+    #050505 100%
+  );
+}
+
+.contact-horizon-glow {
+  background-image: radial-gradient(
+    ellipse 55% 65% at 50% 60%,
+    rgba(163, 230, 53, 0.16) 0%,
+    rgba(163, 230, 53, 0.05) 45%,
+    transparent 74%
+  );
+}
+
+@keyframes contact-orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes contact-orbit-ccw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-36deg);
+  }
+}
+
+@keyframes contact-zenith-pulse {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.32);
+  }
+}
+
+.contact-orbit-cw {
+  animation: contact-orbit-cw 24s linear infinite;
+  will-change: transform;
+}
+
+.contact-orbit-ccw {
+  animation: contact-orbit-ccw 24s linear infinite;
+  will-change: transform;
+}
+
+.contact-zenith-halo {
+  animation: contact-zenith-pulse 3s ease-in-out infinite;
+  will-change: opacity, transform;
 }
