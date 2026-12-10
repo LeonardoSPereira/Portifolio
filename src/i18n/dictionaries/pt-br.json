@@ -4,6 +4,7 @@
     "description": "Engenheiro de software transformando ideias complexas em interfaces intuitivas."
   },
   "header": {
+    "skipToMain": "Pular para o conteúdo principal",
     "brandAriaLabel": "Leonardo Pereira — Início",
     "navAriaLabel": "Navegação principal",
     "mobileNavEyebrow": "NAVEGAÇÃO // SEÇÕES",

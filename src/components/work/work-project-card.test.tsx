@@ -62,6 +62,26 @@ describe('WorkProjectCard', () => {
     const tab = screen.getByRole('tab', { name: /Offline Fleet Operations/i })
     expect(tab).toHaveAttribute('aria-selected', 'false')
     expect(tab).toHaveAttribute('tabindex', '-1')
+    expect(tab).not.toHaveClass('opacity-55')
     expect(container.querySelector('.bg-accent.origin-top')).toBeNull()
+    expect(container.querySelector('.border-accent-medium')).toBeNull()
+  })
+
+  it('renders the active LED surface and progress indicator under reduced motion', () => {
+    const { container } = render(
+      <WorkProjectCard
+        project={project}
+        index={0}
+        isActive
+        shouldReduceMotion
+        progress={motionValue(1)}
+        onSelect={vi.fn()}
+        onNavigateKey={vi.fn()}
+        onPauseChange={vi.fn()}
+      />,
+    )
+
+    expect(container.querySelector('.border-accent-medium')).not.toBeNull()
+    expect(container.querySelector('.bg-accent.origin-top')).not.toBeNull()
   })
 })

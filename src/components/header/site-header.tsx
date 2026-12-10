@@ -3,7 +3,10 @@
 import { MotionConfig } from 'motion/react'
 
 import { HeaderBrand } from '@/components/header/header-brand'
-import { HeaderMobileDrawer } from '@/components/header/header-mobile-drawer'
+import {
+  type HeaderContactLinks,
+  HeaderMobileDrawer,
+} from '@/components/header/header-mobile-drawer'
 import { HeaderNavItem } from '@/components/header/header-nav-item'
 import { NAV_SECTION_IDS } from '@/components/header/nav-items'
 import { LanguageSwitcher } from '@/components/language-switcher'
@@ -19,12 +22,14 @@ interface SiteHeaderProps {
   locale: Locale
   dict: Dictionary['header']
   languageSwitcherLabels: Dictionary['languageSwitcher']
+  contactLinks?: HeaderContactLinks
 }
 
 export function SiteHeader({
   locale,
   dict,
   languageSwitcherLabels,
+  contactLinks,
 }: SiteHeaderProps) {
   const { activeSection, selectSection } = useActiveSection('home')
   const isRevealed = useScrollThreshold(HEADER_REVEAL_SCROLL_THRESHOLD)
@@ -80,6 +85,7 @@ export function SiteHeader({
               onSelectSection={selectSection}
               dict={dict}
               languageSwitcherLabels={languageSwitcherLabels}
+              contactLinks={contactLinks}
             />
           </div>
         </div>

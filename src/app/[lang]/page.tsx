@@ -23,7 +23,11 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
   ])
 
   return (
-    <main className="flex flex-1 flex-col">
+    <main
+      id="main"
+      tabIndex={-1}
+      className="flex flex-1 flex-col focus:outline-none"
+    >
       <HeroSection dict={dict.hero} />
       <AboutSection dict={dict.about} />
       <WorkSection dict={dict.work} />

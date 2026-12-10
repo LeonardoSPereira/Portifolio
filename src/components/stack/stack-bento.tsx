@@ -1,11 +1,11 @@
 'use client'
 
-import { useReducedMotion } from 'motion/react'
 import { useCallback, useEffect, useState } from 'react'
 
 import { StackCategoryCard } from '@/components/stack/stack-category-card'
 import { StackCoreCard } from '@/components/stack/stack-core-card'
 import type { CoreStackId } from '@/components/stack/stack-data'
+import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion'
 import type { Dictionary } from '@/i18n/get-dictionary'
 
 interface StackBentoProps {
@@ -13,14 +13,12 @@ interface StackBentoProps {
 }
 
 export function StackBento({ dict }: StackBentoProps) {
-  const prefersReducedMotion = useReducedMotion()
+  const shouldReduceMotion = usePrefersReducedMotion()
 
-  const [isMounted, setIsMounted] = useState(false)
   const [pinnedCoreId, setPinnedCoreId] = useState<CoreStackId | null>(null)
   const [hoveredCoreId, setHoveredCoreId] = useState<CoreStackId | null>(null)
   const [statusMessage, setStatusMessage] = useState('')
 
-  const shouldReduceMotion = isMounted && Boolean(prefersReducedMotion)
   const activeCoreId = hoveredCoreId ?? pinnedCoreId
 
   function handleSelectCore(id: CoreStackId) {
@@ -57,10 +55,6 @@ export function StackBento({ dict }: StackBentoProps) {
     },
     [dict.a11y.clearStatus],
   )
-
-  useEffect(() => {
-    setIsMounted(true)
-  }, [])
 
   useEffect(() => {
     if (!pinnedCoreId) {

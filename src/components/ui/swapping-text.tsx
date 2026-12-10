@@ -4,9 +4,10 @@ import {
   SwappingText as SwappingTextPrimitive,
   type SwappingTextProps as SwappingTextPrimitiveProps,
 } from '@animate-ui/react/primitives/texts/swapping'
-import { useReducedMotion } from 'motion/react'
-import { useEffect, useState } from 'react'
+import { useInView } from 'motion/react'
+import { useRef } from 'react'
 
+import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion'
 import { cn } from '@/lib/utils'
 
 export interface SwappingTextProps extends SwappingTextPrimitiveProps {
@@ -22,18 +23,15 @@ export function SwappingText({
   className,
   ...props
 }: SwappingTextProps) {
-  const prefersReducedMotion = useReducedMotion()
-  const [isMounted, setIsMounted] = useState(false)
+  const shouldReduceMotion = usePrefersReducedMotion()
+  const wrapperRef = useRef<HTMLSpanElement>(null)
+  const isInView = useInView(wrapperRef, { amount: 0.1 })
 
-  const shouldReduceMotion = isMounted && Boolean(prefersReducedMotion)
   const phrases = Array.isArray(text) ? text : [text]
   const firstPhrase = phrases[0] ?? ''
+  const shouldRenderStatic = shouldReduceMotion || !isInView
 
-  useEffect(() => {
-    setIsMounted(true)
-  }, [])
-
-  const renderedText = shouldReduceMotion ? (
+  const renderedText = shouldRenderStatic ? (
     <span data-slot="swapping-text-static">{firstPhrase}</span>
   ) : (
     <SwappingTextPrimitive
@@ -48,6 +46,7 @@ export function SwappingText({
   if (!lockSize) {
     return (
       <span
+        ref={wrapperRef}
         data-slot="swapping-text-wrapper"
         className={cn('inline-block', className)}
       >
@@ -58,6 +57,7 @@ export function SwappingText({
 
   return (
     <span
+      ref={wrapperRef}
       data-slot="swapping-text-wrapper"
       className={cn('inline-grid align-bottom', className)}
     >

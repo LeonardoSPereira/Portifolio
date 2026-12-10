@@ -49,6 +49,7 @@ export default defineConfig({
         reuseExistingServer: false,
         timeout: 120_000,
         env: {
+          NEXT_DIST_DIR: '.next-playwright',
           NEXT_PUBLIC_CONTACT_EMAIL: 'test@leonardopereira.dev',
           NEXT_PUBLIC_GITHUB_URL: 'https://github.com/test-user',
           NEXT_PUBLIC_LINKEDIN_URL: 'https://linkedin.com/in/test-user',

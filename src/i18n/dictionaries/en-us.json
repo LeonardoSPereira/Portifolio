@@ -4,6 +4,7 @@
     "description": "Software engineer crafting complex ideas into intuitive interfaces."
   },
   "header": {
+    "skipToMain": "Skip to main content",
     "brandAriaLabel": "Leonardo Pereira — Home",
     "navAriaLabel": "Primary navigation",
     "mobileNavEyebrow": "NAVIGATION // SECTIONS",

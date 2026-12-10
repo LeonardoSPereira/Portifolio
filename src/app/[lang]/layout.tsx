@@ -93,6 +93,12 @@ export default async function RootLayout({
   const resolvedLang = isValidLocale(lang) ? lang : DEFAULT_LOCALE
   const dict = await getDictionary(resolvedLang)
 
+  const contactLinks = {
+    githubUrl: env.NEXT_PUBLIC_GITHUB_URL,
+    linkedinUrl: env.NEXT_PUBLIC_LINKEDIN_URL,
+    contactEmail: env.NEXT_PUBLIC_CONTACT_EMAIL,
+  }
+
   return (
     <html
       lang={LOCALE_HTML_LANG[resolvedLang]}
@@ -105,10 +111,17 @@ export default async function RootLayout({
       )}
     >
       <body className="bg-canvas text-primary flex min-h-full flex-col font-sans">
+        <a
+          href="#main"
+          className="bg-accent text-on-accent type-ui-button sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:px-4 focus:py-2 focus:outline-2 focus:outline-offset-2 focus:outline-white"
+        >
+          {dict.header.skipToMain}
+        </a>
         <SiteHeader
           locale={resolvedLang}
           dict={dict.header}
           languageSwitcherLabels={dict.languageSwitcher}
+          contactLinks={contactLinks}
         />
         {children}
       </body>
