@@ -13,9 +13,12 @@ describe('HeroSection', () => {
     expect(
       screen.getByText(enUsDictionary.hero.statusBadge),
     ).toBeInTheDocument()
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Complex ideas. Intuitive interfaces.',
-    )
+    const heading = screen.getByRole('heading', { level: 1 })
+    expect(heading).toHaveAttribute('id', 'home-heading')
+    expect(heading).toHaveTextContent('Complex ideas. Intuitive interfaces.')
+    const heroRegion = screen.getByRole('region', { name: /Complex ideas/i })
+    expect(heroRegion).toHaveAttribute('id', 'home')
+    expect(heroRegion).toHaveAttribute('aria-labelledby', 'home-heading')
     expect(screen.getByText(enUsDictionary.hero.subtitle)).toBeInTheDocument()
 
     const cta = screen.getByRole('link', { name: enUsDictionary.hero.cta })

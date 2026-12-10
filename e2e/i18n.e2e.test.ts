@@ -43,7 +43,10 @@ test.describe('Internationalization (i18n)', () => {
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/en-us#contact')
+    await page.locator('section#contact').scrollIntoViewIfNeeded()
 
+    const header = page.getByRole('banner')
+    await expect(header).toHaveAttribute('data-revealed', 'true')
     await expect(page.getByRole('link', { name: 'Contact' })).toHaveAttribute(
       'aria-current',
       'location',

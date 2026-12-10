@@ -6,19 +6,6 @@ import enUsDictionary from '@/i18n/dictionaries/en-us.json'
 
 import { HeaderMobileDrawer } from './header-mobile-drawer'
 
-const { mockEnv } = vi.hoisted(() => ({
-  mockEnv: {
-    NEXT_PUBLIC_CONTACT_EMAIL: 'hello@example.com',
-    NEXT_PUBLIC_GITHUB_URL: 'https://github.com/example' as string | undefined,
-    NEXT_PUBLIC_LINKEDIN_URL: 'https://linkedin.com/in/example' as
-      string | undefined,
-  },
-}))
-
-vi.mock('@/env', () => ({
-  env: mockEnv,
-}))
-
 vi.mock('next/navigation', () => ({
   usePathname: () => '/en-us',
 }))
@@ -39,9 +26,6 @@ describe('HeaderMobileDrawer', () => {
     const user = userEvent.setup()
     const onSelectSection = vi.fn()
 
-    mockEnv.NEXT_PUBLIC_GITHUB_URL = 'https://github.com/example'
-    mockEnv.NEXT_PUBLIC_LINKEDIN_URL = 'https://linkedin.com/in/example'
-
     render(
       <HeaderMobileDrawer
         locale="en-us"
@@ -49,6 +33,11 @@ describe('HeaderMobileDrawer', () => {
         onSelectSection={onSelectSection}
         dict={enUsDictionary.header}
         languageSwitcherLabels={enUsDictionary.languageSwitcher}
+        contactLinks={{
+          contactEmail: 'hello@example.com',
+          githubUrl: 'https://github.com/example',
+          linkedinUrl: 'https://linkedin.com/in/example',
+        }}
       />,
     )
 
@@ -78,11 +67,8 @@ describe('HeaderMobileDrawer', () => {
     expect(onSelectSection).toHaveBeenCalledWith('work')
   })
 
-  it('omits optional social links when env variables are undefined', async () => {
+  it('omits optional social links when contactLinks omits social URLs', async () => {
     const user = userEvent.setup()
-
-    mockEnv.NEXT_PUBLIC_GITHUB_URL = undefined
-    mockEnv.NEXT_PUBLIC_LINKEDIN_URL = undefined
 
     render(
       <HeaderMobileDrawer
@@ -91,6 +77,9 @@ describe('HeaderMobileDrawer', () => {
         onSelectSection={vi.fn()}
         dict={enUsDictionary.header}
         languageSwitcherLabels={enUsDictionary.languageSwitcher}
+        contactLinks={{
+          contactEmail: 'hello@example.com',
+        }}
       />,
     )
 
@@ -110,6 +99,34 @@ describe('HeaderMobileDrawer', () => {
     )
     expect(
       screen.queryByText(enUsDictionary.header.mobileNavEyebrow),
+    ).not.toBeInTheDocument()
+  })
+
+  it('omits mailto CTA and social links when contactLinks is not provided', async () => {
+    const user = userEvent.setup()
+
+    render(
+      <HeaderMobileDrawer
+        locale="en-us"
+        activeSection="home"
+        onSelectSection={vi.fn()}
+        dict={enUsDictionary.header}
+        languageSwitcherLabels={enUsDictionary.languageSwitcher}
+      />,
+    )
+
+    await user.click(
+      screen.getByRole('button', { name: enUsDictionary.header.openMenu }),
+    )
+
+    expect(
+      screen.queryByRole('link', { name: enUsDictionary.header.cta }),
+    ).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('link', { name: 'GitHub' }),
+    ).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('link', { name: 'LinkedIn' }),
     ).not.toBeInTheDocument()
   })
 })

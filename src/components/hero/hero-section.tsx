@@ -14,6 +14,7 @@ export function HeroSection({ dict }: HeroSectionProps) {
   return (
     <section
       id="home"
+      aria-labelledby="home-heading"
       style={{
         background:
           'radial-gradient(ellipse 75% 65% at 32% 34%, #10150e 0%, #0a0b0a 55%, #060607 100%)',
@@ -58,7 +59,10 @@ export function HeroSection({ dict }: HeroSectionProps) {
             </p>
           </div>
 
-          <h1 className="type-heading-h1 sm:type-display-section lg:type-display-hero text-primary">
+          <h1
+            id="home-heading"
+            className="type-heading-h1 sm:type-display-section lg:type-display-hero text-primary"
+          >
             {dict.headline.map((line, index) => (
               <span key={line} className="block">
                 {line}
@@ -73,7 +77,7 @@ export function HeroSection({ dict }: HeroSectionProps) {
 
           <a
             href="#work"
-            className="group mt-2 inline-flex flex-col items-start gap-2 rounded-xs focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
+            className="group inline-flex min-h-11 flex-col items-start justify-center gap-2 rounded-xs py-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
           >
             <span className="type-ui-label text-primary group-hover:text-accent inline-flex items-center gap-3 transition-colors">
               <span>{dict.cta}</span>

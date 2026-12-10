@@ -1,7 +1,7 @@
 'use client'
 
-import { useInView, useReducedMotion } from 'motion/react'
-import { type FocusEvent, useEffect, useRef, useState } from 'react'
+import { LayoutGroup, useInView } from 'motion/react'
+import { type FocusEvent, useRef, useState } from 'react'
 
 import { WorkBlueprintViewport } from '@/components/work/work-blueprint-viewport'
 import {
@@ -10,6 +10,7 @@ import {
 } from '@/components/work/work-data'
 import { WorkProjectCard } from '@/components/work/work-project-card'
 import { useAutoCycle } from '@/hooks/use-auto-cycle'
+import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion'
 import type { Dictionary } from '@/i18n/get-dictionary'
 
 interface WorkShowcaseProps {
@@ -17,16 +18,13 @@ interface WorkShowcaseProps {
 }
 
 export function WorkShowcase({ dict }: WorkShowcaseProps) {
-  const prefersReducedMotion = useReducedMotion()
+  const shouldReduceMotion = usePrefersReducedMotion()
   const stageRef = useRef<HTMLDivElement>(null)
   const isInView = useInView(stageRef, { amount: 0.15 })
 
-  const [isMounted, setIsMounted] = useState(false)
   const [isManuallyPaused, setIsManuallyPaused] = useState(false)
   const [isHoverPaused, setIsHoverPaused] = useState(false)
   const [isFocusPaused, setIsFocusPaused] = useState(false)
-
-  const shouldReduceMotion = isMounted && Boolean(prefersReducedMotion)
 
   const { activeIndex, progress, selectIndex } = useAutoCycle({
     count: dict.projects.length,
@@ -37,10 +35,6 @@ export function WorkShowcase({ dict }: WorkShowcaseProps) {
   })
 
   const activeProject = dict.projects[activeIndex] ?? dict.projects[0]
-
-  useEffect(() => {
-    setIsMounted(true)
-  }, [])
 
   function handleHoverPauseChange(paused: boolean) {
     setIsHoverPaused(paused)
@@ -101,27 +95,30 @@ export function WorkShowcase({ dict }: WorkShowcaseProps) {
       className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-[minmax(0,0.40fr)_minmax(0,0.60fr)] lg:gap-8 xl:grid-cols-[minmax(0,0.39fr)_minmax(0,0.61fr)] xl:gap-10 2xl:grid-cols-[580px_minmax(0,1fr)]"
     >
       {/* Project Index List (left on Desktop, below Viewport on Mobile/Tablet) */}
-      <div
-        role="tablist"
-        aria-label={dict.tablistLabel}
-        aria-orientation="vertical"
-        onFocus={handleFocus}
-        onBlur={handleBlur}
-        className="order-2 flex flex-col gap-3 lg:order-1"
-      >
-        {dict.projects.map((project, index) => (
-          <WorkProjectCard
-            key={project.id}
-            project={project}
-            index={index}
-            isActive={index === activeIndex}
-            progress={progress}
-            onSelect={selectIndex}
-            onNavigateKey={handleNavigateKey}
-            onPauseChange={handleHoverPauseChange}
-          />
-        ))}
-      </div>
+      <LayoutGroup id="work-showcase-cards">
+        <div
+          role="tablist"
+          aria-label={dict.tablistLabel}
+          aria-orientation="vertical"
+          onFocus={handleFocus}
+          onBlur={handleBlur}
+          className="order-2 flex flex-col gap-3 lg:order-1"
+        >
+          {dict.projects.map((project, index) => (
+            <WorkProjectCard
+              key={project.id}
+              project={project}
+              index={index}
+              isActive={index === activeIndex}
+              progress={progress}
+              shouldReduceMotion={shouldReduceMotion}
+              onSelect={selectIndex}
+              onNavigateKey={handleNavigateKey}
+              onPauseChange={handleHoverPauseChange}
+            />
+          ))}
+        </div>
+      </LayoutGroup>
 
       {/* Protected Architecture Viewport (right on Desktop, top on Mobile/Tablet) */}
       <div className="order-1 lg:order-2">

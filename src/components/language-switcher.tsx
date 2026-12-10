@@ -70,7 +70,7 @@ export function LanguageSwitcher({
         lang={LOCALE_HTML_LANG[currentLocale]}
         aria-label={`${labels.label}: ${nextLanguageName}`}
         className={cn(
-          'type-mono-micro border-accent-faint bg-glass text-accent hover:border-accent-subtle hover:bg-accent-subtle inline-flex size-9 items-center justify-center rounded-full border font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
+          'type-mono-micro border-accent-faint bg-glass text-accent hover:border-accent-subtle hover:bg-accent-subtle inline-flex size-11 items-center justify-center rounded-full border font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
           className,
         )}
       >
@@ -108,7 +108,7 @@ export function LanguageSwitcher({
             aria-label={fullName}
             aria-current={isActive ? 'page' : undefined}
             className={cn(
-              'type-mono-micro relative rounded-full px-2.5 py-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
+              'type-mono-micro relative inline-flex min-h-8 items-center justify-center rounded-full px-2.5 py-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
               isActive
                 ? 'text-primary font-bold'
                 : 'text-muted hover:text-primary',

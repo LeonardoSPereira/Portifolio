@@ -3,6 +3,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 const { mockEnv } = vi.hoisted(() => ({
   mockEnv: {
     NEXT_PUBLIC_SITE_URL: undefined as string | undefined,
+    NEXT_PUBLIC_CONTACT_EMAIL: 'hello@example.com',
+    NEXT_PUBLIC_GITHUB_URL: 'https://github.com/example',
+    NEXT_PUBLIC_LINKEDIN_URL: 'https://linkedin.com/in/example',
   },
 }))
 
@@ -97,7 +100,7 @@ describe('RootLayout', () => {
     expect(metadata.alternates?.canonical).toBe('/en-us')
   })
 
-  it('renders html with BCP 47 lang attribute and data-scroll-behavior="smooth"', async () => {
+  it('renders html with BCP 47 lang attribute, skip link, and contactLinks passed to SiteHeader', async () => {
     const validTree = await RootLayout({
       params: Promise.resolve({ lang: 'pt-br' }),
       children: <div>content</div>,
@@ -107,11 +110,27 @@ describe('RootLayout', () => {
     expect(validTree.props.lang).toBe('pt-BR')
     expect(validTree.props['data-scroll-behavior']).toBe('smooth')
 
+    const bodyChildren = validTree.props.children.props.children
+    const [skipLink, siteHeaderElement] = bodyChildren
+
+    expect(skipLink.type).toBe('a')
+    expect(skipLink.props.href).toBe('#main')
+    expect(skipLink.props.children).toBe('Pular para o conteúdo principal')
+
+    expect(siteHeaderElement.props.contactLinks).toEqual({
+      contactEmail: 'hello@example.com',
+      githubUrl: 'https://github.com/example',
+      linkedinUrl: 'https://linkedin.com/in/example',
+    })
+
     const fallbackTree = await RootLayout({
       params: Promise.resolve({ lang: 'invalid' }),
       children: <div>content</div>,
     })
 
     expect(fallbackTree.props.lang).toBe('en-US')
+    expect(fallbackTree.props.children.props.children[0].props.children).toBe(
+      'Skip to main content',
+    )
   })
 })

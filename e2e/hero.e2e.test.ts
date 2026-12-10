@@ -12,6 +12,7 @@ test.describe('Hero Section ("Eclipse Horizon & Orbital Stack")', () => {
 
     const hero = page.locator('section#home')
     await expect(hero).toBeVisible()
+    await expect(hero).toHaveAttribute('aria-labelledby', 'home-heading')
 
     const heroBox = await hero.boundingBox()
     expect(heroBox).not.toBeNull()
@@ -25,6 +26,8 @@ test.describe('Hero Section ("Eclipse Horizon & Orbital Stack")', () => {
 
     const cta = page.getByRole('link', { name: 'Explore selected work' })
     await expect(cta).toHaveAttribute('href', '#work')
+    const ctaBox = await cta.boundingBox()
+    expect(Math.round(ctaBox?.height ?? 0)).toBeGreaterThanOrEqual(44)
     await cta.click()
 
     await expect(header).toHaveAttribute('data-revealed', 'true')
@@ -91,6 +94,28 @@ test.describe('Hero Section ("Eclipse Horizon & Orbital Stack")', () => {
         'paused',
       )
     }
+
+    await expect(
+      page.locator('[data-slot="swapping-text-static"]'),
+    ).toBeVisible()
+  })
+
+  test('reacts live when prefers-reduced-motion toggles from no-preference to reduce', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/en-us')
+
+    const aboutSection = page.locator('section#about')
+    await aboutSection.scrollIntoViewIfNeeded()
+
+    await expect(page.locator('[data-slot="swapping-text"]')).toBeVisible()
+
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+
+    await expect(
+      page.locator('[data-slot="swapping-text-static"]'),
+    ).toBeVisible()
   })
 })
 

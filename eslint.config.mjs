@@ -9,6 +9,7 @@ const config = [
     ignores: [
       "node_modules/",
       ".next/",
+      ".next-playwright/",
       "coverage/",
       "dist/",
       "playwright-report/",
@@ -23,6 +24,7 @@ const config = [
     ignores: [
       "node_modules/",
       ".next/",
+      ".next-playwright/",
       "coverage/",
       "dist/",
       "playwright-report/",

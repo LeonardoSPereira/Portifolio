@@ -108,3 +108,14 @@ Visit [http://localhost:3000](http://localhost:3000) — `src/proxy.ts` automati
 ## Deployment
 
 Production deployments are hosted on **Vercel** and restricted to the `main` branch via `vercel.json` (`ignoreCommand`). Development happens on `dev` and merges into `main` through pull requests once CI checks pass.
+
+## Next Steps
+
+Planned milestones ordered by engineering dependencies, with engineering documentation and ADRs updated alongside each feature:
+
+- [ ] **1. Baseline Engineering Docs & ADRs:** Document existing patterns (`src/env.ts` and `src/app/[lang]/layout.tsx` env usage, motion and reduced-motion architecture with `src/hooks/use-prefers-reduced-motion.ts`) and record baseline ADRs for core architectural choices.
+- [ ] **2. Technical SEO:** Add `sitemap.ts`, `robots.ts`, JSON-LD structured data, and dynamic localized Open Graph / Twitter images.
+- [ ] **3. Analytics & Speed Insights:** Add privacy-friendly traffic, Core Web Vitals telemetry, and key interaction/conversion event tracking.
+- [ ] **4. A/B Testing:** Implement experiment variant assignment compatible with Next.js 16 caching/routing and tie variant attribution to analytics events.
+- [ ] **5. Error Monitoring & Resilience Boundaries:** Add localized `not-found` and `error` / `global-error` boundaries alongside production error monitoring.
+- [ ] **6. Security Headers & CSP:** Configure hardened HTTP security headers and a Content-Security-Policy covering all external scripts and telemetry endpoints.

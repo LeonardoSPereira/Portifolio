@@ -26,7 +26,10 @@ describe('Home page', () => {
 
     render(element)
 
-    expect(screen.getByRole('main')).toBeVisible()
+    const main = screen.getByRole('main')
+    expect(main).toBeVisible()
+    expect(main).toHaveAttribute('id', 'main')
+    expect(main).toHaveAttribute('tabindex', '-1')
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       'Complex ideas. Intuitive interfaces.',
     )

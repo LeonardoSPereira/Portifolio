@@ -19,10 +19,15 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet'
-import { env } from '@/env'
 import type { Locale } from '@/i18n/config'
 import type { Dictionary } from '@/i18n/get-dictionary'
 import { cn } from '@/lib/utils'
+
+export interface HeaderContactLinks {
+  githubUrl?: string
+  linkedinUrl?: string
+  contactEmail?: string
+}
 
 interface HeaderMobileDrawerProps {
   locale: Locale
@@ -30,6 +35,7 @@ interface HeaderMobileDrawerProps {
   onSelectSection: (id: NavSectionId) => void
   dict: Dictionary['header']
   languageSwitcherLabels: Dictionary['languageSwitcher']
+  contactLinks?: HeaderContactLinks
 }
 
 export function HeaderMobileDrawer({
@@ -38,12 +44,13 @@ export function HeaderMobileDrawer({
   onSelectSection,
   dict,
   languageSwitcherLabels,
+  contactLinks,
 }: HeaderMobileDrawerProps) {
   const [open, setOpen] = useState(false)
 
-  const githubUrl = env.NEXT_PUBLIC_GITHUB_URL
-  const linkedinUrl = env.NEXT_PUBLIC_LINKEDIN_URL
-  const contactEmail = env.NEXT_PUBLIC_CONTACT_EMAIL
+  const githubUrl = contactLinks?.githubUrl
+  const linkedinUrl = contactLinks?.linkedinUrl
+  const contactEmail = contactLinks?.contactEmail
   const hasSocialLinks = Boolean(githubUrl || linkedinUrl)
 
   function handleClose() {
@@ -60,7 +67,7 @@ export function HeaderMobileDrawer({
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger
           aria-label={dict.openMenu}
-          className="border-accent-faint bg-glass text-primary hover:border-accent-subtle hover:bg-accent-subtle hover:text-accent inline-flex size-9 items-center justify-center rounded-full border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+          className="border-accent-faint bg-glass text-primary hover:border-accent-subtle hover:bg-accent-subtle hover:text-accent inline-flex size-11 items-center justify-center rounded-full border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
         >
           <Equal aria-hidden="true" className="size-4" />
         </SheetTrigger>
@@ -81,7 +88,7 @@ export function HeaderMobileDrawer({
               />
               <SheetClose
                 aria-label={dict.closeMenu}
-                className="border-accent-faint bg-glass text-primary hover:border-accent-subtle hover:bg-accent-subtle hover:text-accent inline-flex size-9 items-center justify-center rounded-full border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+                className="border-accent-faint bg-glass text-primary hover:border-accent-subtle hover:bg-accent-subtle hover:text-accent inline-flex size-11 items-center justify-center rounded-full border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
               >
                 <X aria-hidden="true" className="size-4" />
               </SheetClose>
@@ -130,23 +137,25 @@ export function HeaderMobileDrawer({
               />
             </div>
 
-            <a
-              href={`mailto:${contactEmail}`}
-              onClick={handleClose}
-              className={cn(buttonVariants(), 'w-full')}
-            >
-              <span>{dict.cta}</span>
-              <ArrowUpRight aria-hidden="true" className="size-4" />
-            </a>
+            {contactEmail && (
+              <a
+                href={`mailto:${contactEmail}`}
+                onClick={handleClose}
+                className={cn(buttonVariants(), 'w-full')}
+              >
+                <span>{dict.cta}</span>
+                <ArrowUpRight aria-hidden="true" className="size-4" />
+              </a>
+            )}
 
             {hasSocialLinks && (
-              <div className="type-mono-micro text-secondary flex items-center justify-center gap-5">
+              <div className="type-mono-micro text-secondary flex items-center justify-center gap-2">
                 {githubUrl && (
                   <a
                     href={githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-primary inline-flex items-center gap-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+                    className="hover:text-primary inline-flex min-h-11 items-center gap-1 px-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
                   >
                     <span>GitHub</span>
                     <ArrowUpRight aria-hidden="true" className="size-3" />
@@ -157,7 +166,7 @@ export function HeaderMobileDrawer({
                     href={linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-primary inline-flex items-center gap-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+                    className="hover:text-primary inline-flex min-h-11 items-center gap-1 px-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
                   >
                     <span>LinkedIn</span>
                     <ArrowUpRight aria-hidden="true" className="size-3" />

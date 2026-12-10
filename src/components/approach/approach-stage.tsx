@@ -1,6 +1,5 @@
 'use client'
 
-import { useReducedMotion } from 'motion/react'
 import { useCallback, useEffect, useState } from 'react'
 
 import {
@@ -10,6 +9,7 @@ import {
 } from '@/components/approach/approach-data'
 import { ApproachStepCard } from '@/components/approach/approach-step-card'
 import { ApproachTrajectory } from '@/components/approach/approach-trajectory'
+import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion'
 import type { Dictionary } from '@/i18n/get-dictionary'
 
 interface ApproachStageProps {
@@ -17,16 +17,14 @@ interface ApproachStageProps {
 }
 
 export function ApproachStage({ dict }: ApproachStageProps) {
-  const prefersReducedMotion = useReducedMotion()
+  const shouldReduceMotion = usePrefersReducedMotion()
 
-  const [isMounted, setIsMounted] = useState(false)
   const [pinnedStepId, setPinnedStepId] = useState<ApproachStepId | null>(null)
   const [hoveredStepId, setHoveredStepId] = useState<ApproachStepId | null>(
     null,
   )
   const [statusMessage, setStatusMessage] = useState('')
 
-  const shouldReduceMotion = isMounted && Boolean(prefersReducedMotion)
   const interactiveStepId = hoveredStepId ?? pinnedStepId
   const activeStepId = interactiveStepId ?? DEFAULT_FEATURED_STEP_ID
 
@@ -64,10 +62,6 @@ export function ApproachStage({ dict }: ApproachStageProps) {
     },
     [dict.a11y.resetStatus],
   )
-
-  useEffect(() => {
-    setIsMounted(true)
-  }, [])
 
   useEffect(() => {
     if (!pinnedStepId) {
