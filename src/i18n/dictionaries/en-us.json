@@ -1,7 +1,22 @@
 {
   "metadata": {
     "title": "Leonardo Pereira — Portfolio",
-    "description": "Software engineer crafting complex ideas into intuitive interfaces."
+    "description": "Software engineer crafting complex ideas into intuitive interfaces.",
+    "siteName": "Leonardo Pereira",
+    "role": "Software Engineer",
+    "ogAlt": "Leonardo Pereira — Software Engineer Portfolio",
+    "keywords": [
+      "Leonardo Pereira",
+      "Software Engineer",
+      "Frontend Engineer",
+      "Full-Stack Developer",
+      "React",
+      "Next.js",
+      "TypeScript",
+      "React Native",
+      "Expo",
+      "Portfolio"
+    ]
   },
   "header": {
     "skipToMain": "Skip to main content",

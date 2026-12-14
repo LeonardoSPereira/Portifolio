@@ -58,11 +58,23 @@ describe('RootLayout', () => {
         'pt-BR': '/pt-br',
         'x-default': '/en-us',
       },
+      types: {
+        'text/markdown': '/llms.txt',
+      },
     })
+    expect(metadata.robots).toEqual({ index: false, follow: false })
     expect(metadata.openGraph).toMatchObject({
+      siteName: 'Leonardo Pereira',
+      url: '/pt-br',
       locale: 'pt_BR',
       alternateLocale: ['en_US'],
       type: 'website',
+    })
+    expect(metadata.twitter).toEqual({
+      card: 'summary_large_image',
+      title: 'Leonardo Pereira — Portfólio',
+      description:
+        'Engenheiro de software transformando ideias complexas em interfaces intuitivas.',
     })
   })
 
@@ -77,6 +89,7 @@ describe('RootLayout', () => {
     expect(vercelMetadata.metadataBase?.toString()).toBe(
       'https://portifolio.vercel.app/',
     )
+    expect(vercelMetadata.robots).toEqual({ index: false, follow: false })
 
     mockEnv.NEXT_PUBLIC_SITE_URL = 'https://leonardopereira.dev'
 
@@ -88,6 +101,12 @@ describe('RootLayout', () => {
     expect(customMetadata.metadataBase?.toString()).toBe(
       'https://leonardopereira.dev/',
     )
+    expect(customMetadata.robots).toEqual({ index: true, follow: true })
+    expect(customMetadata.authors).toEqual([
+      { name: 'Leonardo Pereira', url: 'https://leonardopereira.dev' },
+    ])
+    expect(customMetadata.creator).toBe('Leonardo Pereira')
+    expect(customMetadata.keywords).toContain('Next.js')
   })
 
   it('falls back to default locale metadata for unsupported lang params', async () => {
