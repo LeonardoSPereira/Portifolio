@@ -12,7 +12,7 @@ Personal portfolio built with **Next.js 16 (App Router)**, **React 19**, **TypeS
 - **05 · Method (`#approach`):** Scroll-drawn inline SVG flight-path trajectory (`pathLength`) with bidirectional hover/click sync between 4 interactive waypoints and the 4-step workflow grid below, plus progressive responsive detail across Desktop, Tablet, and Mobile.
 - **06 · Contact & Footer (`#contact`):** Synchronized 42-star twinkling backdrop, GPU-composited Aerospace Radar Horizon (concentric rings, counter-rotating compass ticks and orbital beacons, pulsing zenith beacon), single localized `mailto:` transmission CTA with pre-populated subject and message, and integrated footer with dynamic cached copyright year (`'use cache'`).
 
-All animations respect `@media (prefers-reduced-motion: reduce)` and `useReducedMotion()`.
+All animations respect `@media (prefers-reduced-motion: reduce)` and `usePrefersReducedMotion()`.
 
 ## Tech Stack
 
@@ -28,8 +28,12 @@ All animations respect `@media (prefers-reduced-motion: reduce)` and `useReduced
 ```text
 ├── .github/workflows/       # PR quality gate (lint, coverage, Chromium E2E)
 ├── documents/
-│   ├── automated-testing-implementation.md
-│   └── plans/               # Approved implementation plans
+│   ├── README.md            # Engineering documentation index
+│   ├── adr/                 # Architecture Decision Records & template
+│   ├── guides/              # Implementation guides (env, motion, i18n)
+│   ├── plans/               # Approved implementation plans
+│   ├── reports/             # Performance & accessibility audit reports
+│   └── automated-testing-implementation.md
 ├── e2e/                     # Playwright E2E suites (*.e2e.test.ts)
 ├── public/                  # Static SVG/image assets (imported via @assets/*)
 ├── src/
@@ -45,7 +49,7 @@ All animations respect `@media (prefers-reduced-motion: reduce)` and `useReduced
 │   │   ├── stack/           # Stack Bento components + co-located tests
 │   │   ├── work/            # Selected Work showcase + co-located tests
 │   │   └── ui/              # Vendored shadcn/ui primitives
-│   ├── hooks/               # useActiveSection, useAutoCycle, useScrollThreshold
+│   ├── hooks/               # useActiveSection, useAutoCycle, usePrefersReducedMotion, useScrollThreshold
 │   ├── i18n/                # Locale config, negotiation, dictionaries (en-us, pt-br)
 │   ├── lib/                 # Library configuration (utils, zod)
 │   ├── utils/               # General-purpose pure helpers
@@ -105,6 +109,14 @@ Visit [http://localhost:3000](http://localhost:3000) — `src/proxy.ts` automati
 - **Playwright E2E:** Covers i18n routing, SEO metadata, responsive header/drawer, Hero, About, and Work flows against an isolated local server.
 - **GitHub Actions (`.github/workflows/tests.yml`):** Pull requests targeting `main` run `pnpm run lint`, `pnpm run test:coverage`, and Chromium Playwright E2E before merging. See [documents/automated-testing-implementation.md](documents/automated-testing-implementation.md) for full testing conventions.
 
+## Documentation
+
+Engineering guides, Architecture Decision Records (ADRs), approved implementation plans, and audit reports live under `documents/`. Start at the [Engineering Documentation Index](documents/README.md) for:
+
+- **Guides:** Environment & Server/Client boundaries, Motion & Reduced-Motion architecture, i18n routing, and Automated Testing.
+- **ADRs:** Key architectural decisions, alternatives considered, and trade-offs.
+- **Plans & Reports:** Approved feature plans and performance/accessibility audits.
+
 ## Deployment
 
 Production deployments are hosted on **Vercel** and restricted to the `main` branch via `vercel.json` (`ignoreCommand`). Development happens on `dev` and merges into `main` through pull requests once CI checks pass.
@@ -113,7 +125,7 @@ Production deployments are hosted on **Vercel** and restricted to the `main` bra
 
 Planned milestones ordered by engineering dependencies, with engineering documentation and ADRs updated alongside each feature:
 
-- [ ] **1. Baseline Engineering Docs & ADRs:** Document existing patterns (`src/env.ts` and `src/app/[lang]/layout.tsx` env usage, motion and reduced-motion architecture with `src/hooks/use-prefers-reduced-motion.ts`) and record baseline ADRs for core architectural choices.
+- [x] **1. Baseline Engineering Docs & ADRs:** Document existing patterns (`src/env.ts` and `src/app/[lang]/layout.tsx` env usage, motion and reduced-motion architecture with `src/hooks/use-prefers-reduced-motion.ts`) and record baseline ADRs for core architectural choices.
 - [ ] **2. Technical SEO:** Add `sitemap.ts`, `robots.ts`, JSON-LD structured data, and dynamic localized Open Graph / Twitter images.
 - [ ] **3. Analytics & Speed Insights:** Add privacy-friendly traffic, Core Web Vitals telemetry, and key interaction/conversion event tracking.
 - [ ] **4. A/B Testing:** Implement experiment variant assignment compatible with Next.js 16 caching/routing and tie variant attribution to analytics events.

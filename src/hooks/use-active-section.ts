@@ -8,8 +8,18 @@ import {
   type NavSectionId,
 } from '@/components/header/nav-items'
 
+// Safety fallback to release a programmatic scroll lock if `scrollend` never fires.
 const SCROLL_LOCK_TIMEOUT_MS = 1000
 
+/**
+ * Tracks the currently visible page section using `IntersectionObserver` and URL hash changes.
+ *
+ * When a user explicitly selects a nav item, observer updates are temporarily locked to that
+ * target section so smooth-scrolling past intermediate sections does not cause active-state flicker.
+ *
+ * @param defaultSection - Initial section ID used before the observer or URL hash resolves.
+ * @returns The active section ID and a `selectSection` handler for programmatic navigation.
+ */
 export function useActiveSection(defaultSection: NavSectionId = 'home') {
   const lockedTargetRef = useRef<NavSectionId | null>(null)
   const unlockTimerRef = useRef<number | null>(null)
@@ -28,6 +38,7 @@ export function useActiveSection(defaultSection: NavSectionId = 'home') {
 
   const selectSection = useCallback(
     (id: NavSectionId) => {
+      // Lock active state to the clicked target until smooth scrolling reaches it or times out.
       clearScrollLock()
       lockedTargetRef.current = id
       setActiveSection(id)
@@ -48,6 +59,7 @@ export function useActiveSection(defaultSection: NavSectionId = 'home') {
   }, [selectSection])
 
   useEffect(() => {
+    // Respect deep-linked section hashes (e.g., `/en-us#work`) on initial mount.
     syncFromHash()
 
     const elements = NAV_SECTION_IDS.map((id) =>
@@ -59,6 +71,7 @@ export function useActiveSection(defaultSection: NavSectionId = 'home') {
         const lockedTarget = lockedTargetRef.current
 
         if (lockedTarget) {
+          // Ignore intermediate sections until the locked destination intersects the active band.
           const targetReached = entries.some(
             (entry) => entry.isIntersecting && entry.target.id === lockedTarget,
           )
@@ -70,6 +83,7 @@ export function useActiveSection(defaultSection: NavSectionId = 'home') {
           return
         }
 
+        // Prefer the intersecting section with the highest visible ratio in the viewport band.
         const visibleEntry = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
@@ -81,6 +95,7 @@ export function useActiveSection(defaultSection: NavSectionId = 'home') {
         }
       },
       {
+        // Shrink the observation band to the upper-middle 15% of the viewport.
         rootMargin: '-25% 0px -60% 0px',
         threshold: [0, 0.25, 0.5, 0.75, 1],
       },
@@ -90,6 +105,7 @@ export function useActiveSection(defaultSection: NavSectionId = 'home') {
       observer.observe(element)
     }
 
+    // Release the lock on manual user scroll input or native scroll completion.
     window.addEventListener('hashchange', syncFromHash)
     window.addEventListener('scrollend', clearScrollLock)
     window.addEventListener('wheel', clearScrollLock, { passive: true })
