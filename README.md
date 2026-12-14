@@ -20,6 +20,7 @@ All animations respect `@media (prefers-reduced-motion: reduce)` and `usePrefers
 - **UI & Styling:** React 19, TypeScript 5, Tailwind CSS v4, `motion`, `lucide-react`, shadcn/ui (`@base-ui/react`)
 - **Validation & Env:** `@t3-oss/env-nextjs`, Zod v4 (configured in `src/lib/zod.ts`)
 - **Internationalization:** Custom App Router `[lang]` segment (`en-us`, `pt-br`), cookie + `Accept-Language` negotiation via `src/proxy.ts`, localized `generateMetadata` with canonical & `hreflang` alternates
+- **Technical SEO & AI Discovery:** Localized `sitemap.xml`, domain-gated `robots.txt`, dynamic localized Open Graph & Twitter images (`next/og`), JSON-LD `@graph` (`WebSite`, `Person`, `ItemList`), `manifest.webmanifest`, and dynamic `/llms.txt`
 - **Testing & Quality:** Vitest 5 (Node + jsdom projects, V8 coverage with 80% global and per-file thresholds), React Testing Library, Playwright E2E, ESLint 10, Prettier (with `prettier-plugin-tailwindcss`)
 - **Package Manager & Hosting:** `pnpm` 12, Vercel (`main`-only production deployments via `vercel.json`)
 
@@ -126,7 +127,7 @@ Production deployments are hosted on **Vercel** and restricted to the `main` bra
 Planned milestones ordered by engineering dependencies, with engineering documentation and ADRs updated alongside each feature:
 
 - [x] **1. Baseline Engineering Docs & ADRs:** Document existing patterns (`src/env.ts` and `src/app/[lang]/layout.tsx` env usage, motion and reduced-motion architecture with `src/hooks/use-prefers-reduced-motion.ts`) and record baseline ADRs for core architectural choices.
-- [ ] **2. Technical SEO:** Add `sitemap.ts`, `robots.ts`, JSON-LD structured data, and dynamic localized Open Graph / Twitter images.
+- [x] **2. Technical SEO:** Add `sitemap.ts`, `robots.ts`, JSON-LD structured data, and dynamic localized Open Graph / Twitter images (plus `manifest.ts` and `/llms.txt` AI discovery).
 - [ ] **3. Analytics & Speed Insights:** Add privacy-friendly traffic, Core Web Vitals telemetry, and key interaction/conversion event tracking.
 - [ ] **4. A/B Testing:** Implement experiment variant assignment compatible with Next.js 16 caching/routing and tie variant attribution to analytics events.
 - [ ] **5. Error Monitoring & Resilience Boundaries:** Add localized `not-found` and `error` / `global-error` boundaries alongside production error monitoring.

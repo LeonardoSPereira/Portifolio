@@ -24,7 +24,7 @@ describe('Home page', () => {
       searchParams: Promise.resolve({}),
     })
 
-    render(element)
+    const { container } = render(element)
 
     const main = screen.getByRole('main')
     expect(main).toBeVisible()
@@ -34,6 +34,14 @@ describe('Home page', () => {
       'Complex ideas. Intuitive interfaces.',
     )
     expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(5)
+
+    const ldJsonScript = container.querySelector(
+      'script[type="application/ld+json"]',
+    )
+    expect(ldJsonScript).not.toBeNull()
+    const ldJson = JSON.parse(ldJsonScript?.innerHTML ?? '{}')
+    expect(ldJson['@context']).toBe('https://schema.org')
+    expect(ldJson['@graph']).toHaveLength(3)
   })
 
   it('renders localized pt-br content', async () => {

@@ -14,6 +14,7 @@ import {
 } from '@/i18n/config'
 import { getDictionary } from '@/i18n/get-dictionary'
 import { cn } from '@/lib/utils'
+import { isSiteIndexable, resolveSiteUrl } from '@/utils/site-url'
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
@@ -34,18 +35,6 @@ const spaceMono = Space_Mono({
   variable: '--font-space-mono',
 })
 
-function resolveMetadataBase(): URL {
-  if (env.NEXT_PUBLIC_SITE_URL) {
-    return new URL(env.NEXT_PUBLIC_SITE_URL)
-  }
-
-  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
-    return new URL(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`)
-  }
-
-  return new URL('http://localhost:3000')
-}
-
 export async function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }))
 }
@@ -63,10 +52,18 @@ export async function generateMetadata({
     (locale) => locale !== resolvedLang,
   ).map((locale) => LOCALE_OG_LOCALE[locale])
 
+  const siteUrl = resolveSiteUrl()
+
   return {
-    metadataBase: resolveMetadataBase(),
+    metadataBase: siteUrl,
     title: dict.metadata.title,
     description: dict.metadata.description,
+    authors: [{ name: dict.metadata.siteName, url: siteUrl.origin }],
+    creator: dict.metadata.siteName,
+    keywords: dict.metadata.keywords,
+    robots: isSiteIndexable()
+      ? { index: true, follow: true }
+      : { index: false, follow: false },
     alternates: {
       canonical: `/${resolvedLang}`,
       languages: {
@@ -74,13 +71,23 @@ export async function generateMetadata({
         'pt-BR': '/pt-br',
         'x-default': `/${DEFAULT_LOCALE}`,
       },
+      types: {
+        'text/markdown': '/llms.txt',
+      },
     },
     openGraph: {
       title: dict.metadata.title,
       description: dict.metadata.description,
+      siteName: dict.metadata.siteName,
+      url: `/${resolvedLang}`,
       locale: LOCALE_OG_LOCALE[resolvedLang],
       alternateLocale: alternateLocales,
       type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: dict.metadata.title,
+      description: dict.metadata.description,
     },
   }
 }

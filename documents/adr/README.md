@@ -11,6 +11,7 @@ This directory records the major architectural decisions made in this repository
 | [ADR-0003](0003-colocated-tests-and-per-file-coverage-gate.md) | Enforce 1:1 Co-Located Tests, 80% Per-File Coverage, and Isolated Playwright E2E | Accepted | 2026-12-14 |
 | [ADR-0004](0004-deploy-on-vercel-for-nextjs-hosting.md) | Deploy on Vercel for Zero-Config Next.js Hosting | Accepted | 2026-12-14 |
 | [ADR-0005](0005-main-only-vercel-deployments-with-pr-gate.md) | Use Main-Only Vercel Native Git Deployments Behind a GitHub Actions PR Gate | Accepted | 2026-12-14 |
+| [ADR-0006](0006-domain-agnostic-technical-seo-and-ai-discovery.md) | Domain-Agnostic Technical SEO and AI Agent Discovery | Accepted | 2026-12-14 |
 
 ## ADR Template
 

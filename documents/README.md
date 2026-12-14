@@ -9,6 +9,7 @@ Living references describing how key systems work and how to extend them safely:
 - [Environment Variables & Server/Client Boundary Guide](guides/environment-and-config.md) — `@t3-oss/env-nextjs` + Zod validation, keeping `env`/`zod` out of Client Components via server-passed props, and `metadataBase` resolution.
 - [Motion, Animations & Reduced-Motion Guide](guides/motion-and-reduced-motion.md) — Two-layer CSS/Motion architecture, SSR-safe `usePrefersReducedMotion()`, viewport-gating, and CLS prevention.
 - [Internationalization (i18n) Architecture Guide](guides/i18n-architecture.md) — `[lang]` routing, `src/proxy.ts` negotiation, typed dictionaries, and extending locales/copy.
+- [Technical SEO & AI Agent Discovery Guide](guides/seo-and-ai-discovery.md) — Agnostic SEO foundations, Open Graph vs. Twitter Cards, `src/utils/` builders, `sitemap.ts`, `robots.ts`, `llms.txt`, JSON-LD, and custom-domain launch checklist.
 - [Automated Testing Implementation Guide](automated-testing-implementation.md) — Vitest (Node + jsdom), 80% global and per-file coverage gates, Playwright E2E, and CI workflow conventions.
 
 ## Architecture Decision Records (ADRs)
@@ -21,6 +22,7 @@ Immutable records explaining *why* major technical choices were made, including 
 - [ADR-0003: 1:1 Co-Located Tests, 80% Per-File Coverage, and Isolated Playwright E2E](adr/0003-colocated-tests-and-per-file-coverage-gate.md)
 - [ADR-0004: Deploy on Vercel for Zero-Config Next.js Hosting](adr/0004-deploy-on-vercel-for-nextjs-hosting.md)
 - [ADR-0005: Main-Only Vercel Native Git Deployments Behind a GitHub Actions PR Gate](adr/0005-main-only-vercel-deployments-with-pr-gate.md)
+- [ADR-0006: Domain-Agnostic Technical SEO and AI Agent Discovery](adr/0006-domain-agnostic-technical-seo-and-ai-discovery.md)
 
 ## Implementation Plans & Audit Reports
 
