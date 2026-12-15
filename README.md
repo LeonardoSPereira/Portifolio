@@ -128,7 +128,7 @@ Planned milestones ordered by engineering dependencies, with engineering documen
 
 - [x] **1. Baseline Engineering Docs & ADRs:** Document existing patterns (`src/env.ts` and `src/app/[lang]/layout.tsx` env usage, motion and reduced-motion architecture with `src/hooks/use-prefers-reduced-motion.ts`) and record baseline ADRs for core architectural choices.
 - [x] **2. Technical SEO:** Add `sitemap.ts`, `robots.ts`, JSON-LD structured data, and dynamic localized Open Graph / Twitter images (plus `manifest.ts` and `/llms.txt` AI discovery).
-- [ ] **3. Analytics & Speed Insights:** Add privacy-friendly traffic, Core Web Vitals telemetry, and key interaction/conversion event tracking.
-- [ ] **4. A/B Testing:** Implement experiment variant assignment compatible with Next.js 16 caching/routing and tie variant attribution to analytics events.
+- [x] **3. Analytics & Speed Insights:** Add privacy-friendly, cookieless Vercel Web Analytics and Speed Insights telemetry.
+- [~] **4. A/B Testing *(Deferred)*:** Intentionally deferred for the current portfolio stage — see [ADR-0007](documents/adr/0007-defer-ab-testing-for-current-portfolio-stage.md).
 - [ ] **5. Error Monitoring & Resilience Boundaries:** Add localized `not-found` and `error` / `global-error` boundaries alongside production error monitoring.
 - [ ] **6. Security Headers & CSP:** Configure hardened HTTP security headers and a Content-Security-Policy covering all external scripts and telemetry endpoints.

@@ -79,6 +79,7 @@ describe('proxy', () => {
   it('defines a matcher excluding static assets, metadata routes, and Next.js internals', () => {
     expect(config.matcher).toHaveLength(1)
     expect(config.matcher[0]).toContain('_next/static')
+    expect(config.matcher[0]).toContain('_vercel')
     expect(config.matcher[0]).toContain('robots.txt')
     expect(config.matcher[0]).toContain('sitemap.xml')
     expect(config.matcher[0]).toContain('manifest.webmanifest')
