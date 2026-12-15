@@ -12,6 +12,8 @@ This directory records the major architectural decisions made in this repository
 | [ADR-0004](0004-deploy-on-vercel-for-nextjs-hosting.md) | Deploy on Vercel for Zero-Config Next.js Hosting | Accepted | 2026-12-14 |
 | [ADR-0005](0005-main-only-vercel-deployments-with-pr-gate.md) | Use Main-Only Vercel Native Git Deployments Behind a GitHub Actions PR Gate | Accepted | 2026-12-14 |
 | [ADR-0006](0006-domain-agnostic-technical-seo-and-ai-discovery.md) | Domain-Agnostic Technical SEO and AI Agent Discovery | Accepted | 2026-12-14 |
+| [ADR-0007](0007-defer-ab-testing-for-current-portfolio-stage.md) | Defer A/B Testing for the Current Portfolio Stage | Accepted | 2026-12-15 |
+| [ADR-0008](0008-vercel-native-cookieless-analytics-and-speed-insights.md) | Use Vercel-Native Cookieless Web Analytics and Speed Insights | Accepted | 2026-12-15 |
 
 ## ADR Template
 

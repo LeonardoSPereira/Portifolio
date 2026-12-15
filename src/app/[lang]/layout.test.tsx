@@ -27,6 +27,10 @@ vi.mock('@/components/header/site-header', () => ({
   SiteHeader: () => <header data-testid="site-header" />,
 }))
 
+vi.mock('@/components/analytics/vercel-telemetry', () => ({
+  VercelTelemetry: () => <div data-testid="vercel-telemetry" />,
+}))
+
 import RootLayout, { generateMetadata, generateStaticParams } from './layout'
 
 describe('RootLayout', () => {
@@ -130,7 +134,7 @@ describe('RootLayout', () => {
     expect(validTree.props['data-scroll-behavior']).toBe('smooth')
 
     const bodyChildren = validTree.props.children.props.children
-    const [skipLink, siteHeaderElement] = bodyChildren
+    const [skipLink, siteHeaderElement, , telemetryElement] = bodyChildren
 
     expect(skipLink.type).toBe('a')
     expect(skipLink.props.href).toBe('#main')
@@ -141,6 +145,7 @@ describe('RootLayout', () => {
       githubUrl: 'https://github.com/example',
       linkedinUrl: 'https://linkedin.com/in/example',
     })
+    expect(telemetryElement).toBeDefined()
 
     const fallbackTree = await RootLayout({
       params: Promise.resolve({ lang: 'invalid' }),

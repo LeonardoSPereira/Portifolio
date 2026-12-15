@@ -3,6 +3,7 @@ import '../globals.css'
 import type { Metadata } from 'next'
 import { DM_Sans, Space_Grotesk, Space_Mono } from 'next/font/google'
 
+import { VercelTelemetry } from '@/components/analytics/vercel-telemetry'
 import { SiteHeader } from '@/components/header/site-header'
 import { env } from '@/env'
 import {
@@ -131,6 +132,7 @@ export default async function RootLayout({
           contactLinks={contactLinks}
         />
         {children}
+        <VercelTelemetry />
       </body>
     </html>
   )
